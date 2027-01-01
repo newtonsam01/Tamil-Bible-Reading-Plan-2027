@@ -1,0 +1,25 @@
+{
+  "name": "தமிழ் வேதாகம வாசிப்புத் திட்டம் 2027",
+  "short_name": "வேதாகம திட்டம்",
+  "description": "10 மாத வரலாற்று வரிசை தமிழ் வேதாகம வாசிப்பு மற்றும் ஆய்வுச் செயலி (ஜனவரி 2 – நவம்பர் 1, 2027)",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F8FB",
+  "theme_color": "#1B365D",
+  "lang": "ta",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
