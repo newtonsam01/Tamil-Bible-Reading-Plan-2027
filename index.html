@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>தமிழ் வேதாகம வாசிப்புத் திட்டம் 2027 (10 மாத செயலி)</title>
+<title>தமிழ் வேதாகமம் &amp; 10 மாத வாசிப்புத் திட்டம் 2027</title>
 <style>
 :root {
   --bg: #F6F8FB;
@@ -28,6 +28,7 @@
   --danger-soft: #FEECEB;
   --radius: 14px;
   --shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
+  --reader-size: 17px;
 }
 [data-theme="dark"] {
   --bg: #0F141C;
@@ -59,88 +60,91 @@ html, body {
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
 }
-button, input, textarea {
+button, input, textarea, select {
   font-family: inherit;
   font-size: inherit;
   color: inherit;
 }
 .app-shell {
-  max-width: 820px;
+  max-width: 860px;
   margin: 0 auto;
-  padding: 14px 14px 92px;
+  padding: 12px 12px 86px;
 }
 /* Top App Bar */
 .topbar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: 8px;
+  margin-bottom: 12px;
 }
 .brand h1 {
   margin: 0;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.3;
   font-weight: 700;
-  color: var(--ink);
 }
 .brand p {
   margin: 2px 0 0;
   font-size: 12px;
   color: var(--mute);
 }
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 .icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-width: 40px;
-  height: 40px;
-  padding: 0 12px;
+  gap: 4px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 9px;
   background: var(--surface);
   color: var(--ink);
   cursor: pointer;
-  font-size: 13px;
-  font-weight: 600;
-  transition: background 0.15s, border-color 0.15s;
+  font-size: 12.5px;
+  font-weight: 700;
 }
 .icon-btn:hover { background: var(--surface-2); }
-/* Summary Progress Card */
+/* Compact Progress Strip */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 16px;
+  padding: 14px 16px;
   box-shadow: var(--shadow);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
 }
 .progress-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 8px;
+  gap: 8px;
+  margin-bottom: 6px;
 }
 .pct-big {
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 800;
   color: var(--accent);
   line-height: 1;
 }
 .pct-sub {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--mute);
   font-weight: 600;
 }
 .bar-track {
   width: 100%;
-  height: 10px;
+  height: 8px;
   background: var(--surface-2);
   border-radius: 999px;
   overflow: hidden;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 .bar-fill {
   height: 100%;
@@ -156,12 +160,12 @@ button, input, textarea {
 }
 .stat-pill {
   background: var(--surface-2);
-  border-radius: 10px;
-  padding: 8px 10px;
+  border-radius: 9px;
+  padding: 6px 8px;
   text-align: center;
 }
 .stat-val {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink);
   display: block;
@@ -170,61 +174,57 @@ button, input, textarea {
   font-size: 11px;
   color: var(--mute);
 }
-/* Today / Next Action Card */
-.today-card {
-  background: var(--accent-soft);
+/* 4-Tab Navigation */
+.tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 14px;
+  border-radius: 12px;
+  padding: 4px;
+  margin-bottom: 12px;
+  position: sticky;
+  top: 6px;
+  z-index: 20;
+  box-shadow: var(--shadow);
 }
-.today-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-.today-tag {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--accent);
-}
-.today-date {
-  font-size: 12px;
+.tab-btn {
+  padding: 9px 4px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
   color: var(--mute);
-  font-weight: 600;
-}
-.today-ref {
-  font-size: 17px;
+  font-size: 12px;
   font-weight: 700;
-  color: var(--ink);
-  margin: 4px 0 12px;
+  cursor: pointer;
+  text-align: center;
+  line-height: 1.25;
 }
-.today-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+.tab-btn.active {
+  background: var(--accent);
+  color: #FFFFFF;
 }
+[data-theme="dark"] .tab-btn.active { color: #0B1220; }
+.view { display: none; }
+.view.active { display: block; }
+/* Buttons */
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 16px;
-  min-height: 42px;
+  gap: 6px;
+  padding: 10px 14px;
+  min-height: 40px;
   border: none;
   border-radius: 10px;
   background: var(--accent);
   color: #FFFFFF;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   cursor: pointer;
-  transition: opacity 0.15s;
 }
 [data-theme="dark"] .btn-primary { color: #0B1220; }
-.btn-primary:hover { opacity: 0.92; }
 .btn-done {
   background: var(--ok);
   color: #FFFFFF;
@@ -235,10 +235,10 @@ button, input, textarea {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  padding: 9px 14px;
-  min-height: 42px;
+  padding: 8px 12px;
+  min-height: 38px;
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 9px;
   background: var(--surface);
   color: var(--ink);
   font-size: 13px;
@@ -251,36 +251,145 @@ button, input, textarea {
   color: var(--danger);
   border: 1px solid var(--danger);
 }
-/* Tabs */
-.tabs-bar {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
+/* Daily Reading Tab (Separate Tab) */
+.daily-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.daily-nav-center {
+  text-align: center;
+  flex: 1;
+}
+.daily-day-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--accent);
+}
+.daily-day-sub {
+  font-size: 12px;
+  color: var(--mute);
+}
+.daily-era-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.daily-ref-headline {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.daily-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+/* Scripture Reader Styling */
+.reader-box {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 4px;
-  margin-bottom: 14px;
+  border-radius: var(--radius);
+  padding: 18px 16px;
+  margin-bottom: 12px;
 }
-.tab-btn {
-  padding: 10px 6px;
-  border: none;
-  border-radius: 9px;
-  background: transparent;
+.chapter-block {
+  margin-bottom: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+.chapter-block:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+.chapter-heading {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--accent);
+  margin: 0 0 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--accent-soft);
+}
+.verse-line {
+  font-size: var(--reader-size);
+  line-height: 1.85;
+  color: var(--ink);
+  margin: 0 0 10px;
+}
+.verse-num {
+  display: inline-block;
+  min-width: 24px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-2);
+  vertical-align: super;
+  margin-right: 4px;
+}
+.reader-status {
+  text-align: center;
+  padding: 28px 14px;
   color: var(--mute);
+  font-size: 14px;
+}
+/* Full Bible Browser Tab */
+.bible-controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.select-input, .search-input {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  width: 100%;
+}
+.chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+  max-height: 170px;
+  overflow-y: auto;
+  padding: 2px;
+}
+.ch-pill {
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
 }
-.tab-btn.active {
+.ch-pill.active {
   background: var(--accent);
+  border-color: var(--accent);
   color: #FFFFFF;
 }
-[data-theme="dark"] .tab-btn.active { color: #0B1220; }
-.view { display: none; }
-.view.active { display: block; }
-/* Month Selector Strip */
+[data-theme="dark"] .ch-pill.active { color: #0B1220; }
+.testament-row {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+/* Month Strip & Plan Checklist */
 .month-strip {
   display: flex;
   gap: 6px;
@@ -296,12 +405,9 @@ button, input, textarea {
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink-2);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
 }
 .month-chip.active {
   background: var(--accent);
@@ -315,27 +421,13 @@ button, input, textarea {
   color: #FFFFFF;
 }
 [data-theme="dark"] .month-chip.nt-chip.active { color: #1C1004; }
-.chip-badge {
-  font-size: 11px;
-  opacity: 0.85;
-}
-/* Search & Filter */
 .controls-row {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
-.search-input {
-  flex: 1 1 200px;
-  min-height: 40px;
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 14px;
-}
+.controls-row .search-input { flex: 1 1 180px; }
 .filter-group {
   display: flex;
   gap: 4px;
@@ -358,39 +450,25 @@ button, input, textarea {
   background: var(--surface-2);
   color: var(--ink);
 }
-/* Month Info Box */
 .month-banner {
   background: var(--surface);
   border: 1px solid var(--border);
   border-top: 3px solid var(--accent);
   border-radius: var(--radius);
-  padding: 14px 16px;
-  margin-bottom: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
 }
 .month-banner.nt { border-top-color: var(--accent-2); }
-.month-banner h2 {
-  margin: 0 0 4px;
-  font-size: 17px;
-  color: var(--ink);
-}
-.month-sub {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
+.month-banner h2 { margin: 0 0 4px; font-size: 16px; }
+.month-sub { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 6px; }
 .month-banner.nt .month-sub { color: var(--accent-2); }
-.month-banner p {
-  margin: 0 0 8px;
-  font-size: 13.5px;
-  color: var(--ink-2);
-}
+.month-banner p { margin: 0 0 6px; font-size: 13px; color: var(--ink-2); }
 .focus-toggle {
   background: transparent;
   border: none;
   padding: 4px 0;
   color: var(--accent);
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -399,25 +477,15 @@ button, input, textarea {
   padding-top: 8px;
   border-top: 1px solid var(--border);
 }
-.focus-box ul {
-  margin: 0;
-  padding-left: 18px;
-  font-size: 13px;
-  color: var(--ink-2);
-}
+.focus-box ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-2); }
 .focus-box li { margin-bottom: 5px; }
-/* Daily Checklist Items */
-.day-list {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+/* Day Cards */
+.day-list { display: flex; flex-direction: column; gap: 8px; }
 .day-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 10px 12px;
-  transition: border-color 0.15s, background 0.15s;
 }
 .day-card.done {
   background: var(--ok-soft);
@@ -426,7 +494,7 @@ button, input, textarea {
 .day-main {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
 }
 .chk-btn {
   flex: 0 0 34px;
@@ -440,7 +508,6 @@ button, input, textarea {
   justify-content: center;
   cursor: pointer;
   padding: 0;
-  transition: background 0.15s, border-color 0.15s;
 }
 .day-card.done .chk-btn {
   background: var(--ok);
@@ -448,48 +515,36 @@ button, input, textarea {
   color: #FFFFFF;
 }
 [data-theme="dark"] .day-card.done .chk-btn { color: #052011; }
-.day-info {
-  flex: 1 1 auto;
-  min-width: 0;
-}
+.day-info { flex: 1 1 auto; min-width: 0; }
 .day-meta-line {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
+  gap: 5px;
+  font-size: 11.5px;
   color: var(--mute);
-  margin-bottom: 2px;
 }
-.day-badge {
-  font-weight: 700;
-  color: var(--accent);
-}
+.day-badge { font-weight: 700; color: var(--accent); }
 .day-card.done .day-badge { color: var(--ok); }
-.day-reading {
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--ink);
-  word-break: break-word;
-}
-.day-card.done .day-reading {
-  text-decoration: line-through;
-  opacity: 0.78;
-}
-.note-btn {
-  flex: 0 0 auto;
-  min-width: 36px;
-  height: 36px;
+.day-reading { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.day-card.done .day-reading { text-decoration: line-through; opacity: 0.78; }
+.day-btns { display: flex; gap: 5px; flex-shrink: 0; }
+.mini-btn {
+  height: 34px;
+  padding: 0 9px;
   border: 1px solid var(--border);
   border-radius: 8px;
   background: var(--surface-2);
-  color: var(--ink-2);
+  color: var(--ink);
   font-size: 12px;
-  font-weight: 600;
-  padding: 0 8px;
+  font-weight: 700;
   cursor: pointer;
 }
-.note-btn.has-note {
+.mini-btn.read-btn {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.mini-btn.has-note {
   border-color: var(--accent-2);
   color: var(--accent-2);
   background: var(--accent-2-soft);
@@ -516,97 +571,31 @@ button, input, textarea {
   gap: 8px;
   margin-top: 6px;
 }
-/* Lineage Overview & Tables */
-.lineage-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
+/* Lineage & Tables */
+.lineage-list { display: flex; flex-direction: column; gap: 8px; }
 .lineage-item {
   background: var(--surface);
   border: 1px solid var(--border);
   border-left: 4px solid var(--accent);
-  border-radius: 12px;
-  padding: 12px 14px;
+  border-radius: 10px;
+  padding: 10px 12px;
   cursor: pointer;
 }
 .lineage-item.nt { border-left-color: var(--accent-2); }
-.lineage-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 8px;
-}
-.lineage-title {
-  font-size: 14.5px;
-  font-weight: 700;
-  color: var(--ink);
-}
-.lineage-pct {
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ok);
-  white-space: nowrap;
-}
-.lineage-sub {
-  font-size: 12.5px;
-  color: var(--mute);
-  margin: 4px 0 8px;
-}
-.mini-bar {
-  height: 6px;
-  background: var(--surface-2);
-  border-radius: 999px;
-  overflow: hidden;
-}
-.mini-fill {
-  height: 100%;
-  background: var(--ok);
-  border-radius: 999px;
-}
-.table-wrap {
-  overflow-x: auto;
-  margin-top: 10px;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
-th, td {
-  text-align: left;
-  padding: 8px 8px 8px 0;
-  border-bottom: 1px solid var(--border);
-  vertical-align: top;
-}
-th {
-  font-weight: 700;
-  color: var(--ink);
-  border-bottom: 2px solid var(--border);
-}
+.lineage-top { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 700; }
+.lineage-pct { color: var(--ok); white-space: nowrap; font-size: 12px; }
+.lineage-sub { font-size: 12px; color: var(--mute); margin: 3px 0 6px; }
+.mini-bar { height: 6px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.mini-fill { height: 100%; background: var(--ok); border-radius: 999px; }
+.table-wrap { overflow-x: auto; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+th, td { text-align: left; padding: 7px 8px 7px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 700; border-bottom: 2px solid var(--border); }
 td { color: var(--ink-2); }
-/* Study steps */
-.steps-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-top: 10px;
-}
-.step-box {
-  background: var(--surface-2);
-  border-radius: 10px;
-  padding: 12px;
-}
-.step-box h3 {
-  margin: 0 0 4px;
-  font-size: 14px;
-  color: var(--accent);
-}
-.step-box p {
-  margin: 0;
-  font-size: 13px;
-  color: var(--ink-2);
-}
+.steps-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
+.step-box { background: var(--surface-2); border-radius: 10px; padding: 10px; }
+.step-box h3 { margin: 0 0 4px; font-size: 13.5px; color: var(--accent); }
+.step-box p { margin: 0; font-size: 12.5px; color: var(--ink-2); }
 /* Modal & Toast */
 .modal-backdrop {
   position: fixed;
@@ -626,7 +615,6 @@ td { color: var(--ink-2); }
   max-width: 420px;
   width: 100%;
   padding: 18px;
-  box-shadow: 0 12px 32px rgba(0,0,0,0.25);
 }
 .modal h3 { margin: 0 0 8px; font-size: 16px; }
 .modal p { margin: 0 0 14px; font-size: 13.5px; color: var(--ink-2); }
@@ -647,20 +635,17 @@ td { color: var(--ink-2); }
   transition: opacity 0.2s, transform 0.2s;
   z-index: 60;
 }
-.toast.show {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
-}
-.empty-state {
-  text-align: center;
-  padding: 28px 16px;
-  color: var(--mute);
-  font-size: 14px;
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.offline-progress {
+  font-size: 12.5px;
+  color: var(--accent);
+  font-weight: 600;
+  margin-top: 8px;
 }
 @media (max-width: 560px) {
   .steps-grid { grid-template-columns: 1fr; }
-  .stats-row { grid-template-columns: repeat(3, 1fr); }
-  .brand h1 { font-size: 16px; }
+  .brand h1 { font-size: 15.5px; }
+  .tab-btn { font-size: 11px; padding: 8px 2px; }
 }
 </style>
 </head>
@@ -668,10 +653,14 @@ td { color: var(--ink-2); }
 <div class="app-shell">
   <header class="topbar">
     <div class="brand">
-      <h1>தமிழ் வேதாகம வாசிப்புத் திட்டம்</h1>
-      <p>10 மாத வரலாற்று வரிசை · ஜன 2 – நவ 1, 2027</p>
+      <h1>தமிழ் வேதாகமம் 2027</h1>
+      <p>10 மாத வரலாற்று வரிசை · 66 புத்தகங்கள்</p>
     </div>
-    <button type="button" class="icon-btn" id="themeBtn" aria-label="நிறம் மாற்று">🌙 இரவு</button>
+    <div class="top-actions">
+      <button type="button" class="icon-btn" id="fontDownBtn" aria-label="எழுத்து சிறிதாக்கு">A−</button>
+      <button type="button" class="icon-btn" id="fontUpBtn" aria-label="எழுத்து பெரிதாக்கு">A+</button>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="நிறம் மாற்று">🌙</button>
+    </div>
   </header>
 
   <section class="card" aria-label="ஒட்டுமொத்த முன்னேற்றம்">
@@ -696,26 +685,74 @@ td { color: var(--ink-2); }
     </div>
   </section>
 
-  <section class="today-card" id="todayCard">
-    <div class="today-top">
-      <span class="today-tag" id="todayLabel">இன்றைய / அடுத்த வாசிப்பு</span>
-      <span class="today-date" id="todayDateText"></span>
+  <nav class="tabs-bar" aria-label="முக்கிய பகுதிகள்">
+    <button type="button" class="tab-btn active" data-tab="daily">இன்றைய<br>வாசிப்பு</button>
+    <button type="button" class="tab-btn" data-tab="bible">முழு<br>வேதாகமம்</button>
+    <button type="button" class="tab-btn" data-tab="plan">10 மாத<br>திட்டம்</button>
+    <button type="button" class="tab-btn" data-tab="guide">வரலாறு &amp;<br>காப்பு</button>
+  </nav>
+
+  <!-- TAB 1: DAILY READING PARTS (SEPARATE TAB WITH FULL CHAPTER TEXT) -->
+  <section class="view active" id="view-daily">
+    <div class="card">
+      <div class="daily-nav">
+        <button type="button" class="btn-ghost" id="prevDayBtn">◀ முந்தைய</button>
+        <div class="daily-nav-center">
+          <div class="daily-day-title" id="dailyDayTitle">நாள் 1</div>
+          <div class="daily-day-sub" id="dailyDayDate">ஜன 2 (சனி), 2027</div>
+        </div>
+        <button type="button" class="btn-ghost" id="nextDayBtn">அடுத்த ▶</button>
+      </div>
+      <div class="daily-era-pill" id="dailyEraPill"></div>
+      <h2 class="daily-ref-headline" id="dailyRefHeadline"></h2>
+      <div class="daily-bar">
+        <button type="button" class="btn-primary" id="dailyCheckTopBtn">✓ இன்றைய வாசிப்பு முடிந்தது</button>
+        <button type="button" class="btn-ghost" id="dailyTodayJumpBtn">இன்றைய நாளுக்குச் செல்</button>
+      </div>
     </div>
-    <div class="today-ref" id="todayReadingText"></div>
-    <div class="today-actions">
-      <button type="button" class="btn-primary" id="todayCheckBtn">✓ வாசித்து முடித்தேன்</button>
-      <button type="button" class="btn-ghost" id="jumpTodayBtn">அந்த மாதத்திற்குச் செல்</button>
+
+    <div class="reader-box" id="dailyScriptureBox">
+      <div class="reader-status">தமிழ் வேதாகமப் பகுதி ஏற்றப்படுகிறது...</div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px;font-size:15px;color:var(--accent);">இன்றைய போதக ஆய்வுக் குறிப்பு</h3>
+      <textarea id="dailyNoteInput" style="width:100%;min-height:80px;padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--bg);font-size:14px;" placeholder="காலம், தேவனின் பண்பு, கிறிஸ்து இணைப்பு மற்றும் பிரசங்கப் பாடத்தை இங்கே எழுதுங்கள்..."></textarea>
+      <div class="daily-bar" style="margin-top:10px;">
+        <button type="button" class="btn-ghost" id="saveDailyNoteBtn">குறிப்பைச் சேமி</button>
+        <button type="button" class="btn-primary" id="dailyCheckBottomBtn">✓ வாசிப்பு முடிந்தது &amp; அடுத்த நாள்</button>
+      </div>
     </div>
   </section>
 
-  <nav class="tabs-bar" aria-label="முக்கிய பகுதிகள்">
-    <button type="button" class="tab-btn active" data-tab="plan">தினசரி பட்டியல்</button>
-    <button type="button" class="tab-btn" data-tab="lineage">வரலாற்று வரிசை</button>
-    <button type="button" class="tab-btn" data-tab="guide">ஆய்வு &amp; காப்பு</button>
-  </nav>
+  <!-- TAB 2: FULL TAMIL BIBLE (ALL 66 BOOKS) -->
+  <section class="view" id="view-bible">
+    <div class="card">
+      <div class="testament-row">
+        <button type="button" class="filter-btn active" data-testament="ALL" style="border:1px solid var(--border);">அனைத்தும் (66)</button>
+        <button type="button" class="filter-btn" data-testament="OT" style="border:1px solid var(--border);">பழைய ஏற்பாடு (39)</button>
+        <button type="button" class="filter-btn" data-testament="NT" style="border:1px solid var(--border);">புதிய ஏற்பாடு (27)</button>
+      </div>
+      <div class="bible-controls">
+        <select id="bookSelect" class="select-input" aria-label="புத்தகம் தேர்வு"></select>
+        <button type="button" class="btn-ghost" id="toggleChaptersBtn">அதிகாரம் ▾</button>
+      </div>
+      <input type="search" id="bibleSearchInput" class="search-input" placeholder="இந்தப் புத்தகத்தில் வசன வார்த்தை தேடு...">
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </div>
 
-  <!-- TAB 1: DAILY CHECKLIST -->
-  <section class="view active" id="view-plan">
+    <div class="reader-box" id="bibleScriptureBox">
+      <div class="reader-status">வேதாகம அதிகாரம் ஏற்றப்படுகிறது...</div>
+    </div>
+
+    <div class="daily-nav">
+      <button type="button" class="btn-ghost" id="prevChapterBtn">◀ முந்தைய அதிகாரம்</button>
+      <button type="button" class="btn-ghost" id="nextChapterBtn">அடுத்த அதிகாரம் ▶</button>
+    </div>
+  </section>
+
+  <!-- TAB 3: 10-MONTH CHRONOLOGICAL CHECKLIST -->
+  <section class="view" id="view-plan">
     <div class="month-strip" id="monthStrip" aria-label="மாதம் தேர்வு"></div>
     <div class="controls-row">
       <input type="search" class="search-input" id="searchInput" placeholder="புத்தகம் அல்லது தேதி தேடு (எ.கா. சங்கீதம், ரோமர், ஜன 5)">
@@ -729,39 +766,41 @@ td { color: var(--ink-2); }
     <div class="day-list" id="dayList"></div>
   </section>
 
-  <!-- TAB 2: HISTORICAL LINEAGE & SYNC -->
-  <section class="view" id="view-lineage">
+  <!-- TAB 4: HISTORICAL LINEAGE, STUDY GUIDE & OFFLINE BACKUP -->
+  <section class="view" id="view-guide">
+    <div class="card">
+      <h2 style="margin:0 0 6px;font-size:16px;">முழு வேதாகமம் ஆஃப்லைன் சேமிப்பு (Offline Bible)</h2>
+      <p style="margin:0 0 10px;font-size:13px;color:var(--ink-2);">நீங்கள் திறக்கும் ஒவ்வொரு புத்தகமும் தானாகவே சேமிக்கப்படும். இணையம் இல்லாத நேரத்திலும் முழு 66 புத்தகங்களையும் வாசிக்க கீழே உள்ள பொத்தானை ஒருமுறை அழுத்தவும்.</p>
+      <button type="button" class="btn-primary" id="downloadBibleBtn">⬇ முழு 66 புத்தகங்களையும் ஆஃப்லைனில் சேமி</button>
+      <div class="offline-progress" id="offlineStatusText"></div>
+    </div>
+
     <div class="card">
       <h2 style="margin:0 0 6px;font-size:16px;">10 மாத மீட்பின் வம்சாவளி முன்னேற்றம்</h2>
-      <p style="margin:0 0 12px;font-size:13px;color:var(--mute);">எந்த மாதத்தையும் தொட்டால் அதன் தினசரி வாசிப்புப் பட்டியலுக்கு நேரடியாகச் செல்லலாம்.</p>
       <div class="lineage-list" id="lineageList"></div>
     </div>
 
     <div class="card">
-      <h2 style="margin:0 0 8px;font-size:16px;">பழைய ஏற்பாட்டுத் தீர்க்கதரிசிகள் – அரசர்கள் இணைப்பு</h2>
+      <h2 style="margin:0 0 8px;font-size:16px;">தீர்க்கதரிசிகள் – அரசர்கள் இணைப்பு</h2>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr><th>காலம்</th><th>அரசர்கள்</th><th>தீர்க்கதரிசிகள்</th></tr>
-          </thead>
+          <thead><tr><th>காலம்</th><th>அரசர்கள்</th><th>தீர்க்கதரிசிகள்</th></tr></thead>
           <tbody>
             <tr><td><strong>அசீரிய எழுச்சி</strong> (கி.மு. 840–722)</td><td>யோவாஸ், 2-ஆம் யெரொபெயாம், உசியா</td><td>ஒபதியா, யோவேல், யோனா, ஆமோஸ், ஓசியா</td></tr>
             <tr><td><strong>யூதா நெருக்கடி</strong> (கி.மு. 740–686)</td><td>உசியா, ஆகாஸ், எசேக்கியா</td><td>ஏசாயா, மீகா</td></tr>
             <tr><td><strong>பாபிலோனிய எச்சரிக்கை</strong> (கி.மு. 650–586)</td><td>யோசியா, யோயாக்கீம், சிதேக்கியா</td><td>நாகூம், செப்பனியா, ஆபகூக், எரேமியா</td></tr>
             <tr><td><strong>சிறையிருப்பு</strong> (கி.மு. 605–536)</td><td>நேபுகாத்நேச்சார், தரியு</td><td>தானியேல், எசேக்கியேல்</td></tr>
-            <tr><td><strong>மீள்குடியேற்றம்</strong> (கி.மு. 538–430)</td><td>கோரேஸ், அர்தசஷ்டா (எஸ்றா, நெகேமியா)</td><td>ஆகாய், சகரியா, மல்கியா</td></tr>
+            <tr><td><strong>மீள்குடியேற்றம்</strong> (கி.மு. 538–430)</td><td>கோரேஸ், அர்தசஷ்டா</td><td>ஆகாய், சகரியா, மல்கியா</td></tr>
           </tbody>
         </table>
       </div>
     </div>
 
     <div class="card">
-      <h2 style="margin:0 0 8px;font-size:16px;">புதிய ஏற்பாட்டு நிருபங்கள் – அப்போஸ்தலர் காலவரிசை</h2>
+      <h2 style="margin:0 0 8px;font-size:16px;">நிருபங்கள் – அப்போஸ்தலர் காலவரிசை</h2>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr><th>அப்போஸ்தலர்</th><th>பயணம் / நிகழ்வு</th><th>இணைந்த நிருபங்கள்</th></tr>
-          </thead>
+          <thead><tr><th>அப்போஸ்தலர்</th><th>பயணம் / நிகழ்வு</th><th>இணைந்த நிருபங்கள்</th></tr></thead>
           <tbody>
             <tr><td><strong>அப் 1–14</strong></td><td>ஆதி சபை &amp; 1-ஆம் பயணம்</td><td>யாக்கோபு, கலாத்தியர்</td></tr>
             <tr><td><strong>அப் 15–18</strong></td><td>எருசலேம் சங்கம் &amp; 2-ஆம் பயணம்</td><td>1 &amp; 2 தெசலோனிக்கேயர்</td></tr>
@@ -772,39 +811,22 @@ td { color: var(--ink-2); }
         </table>
       </div>
     </div>
-  </section>
 
-  <!-- TAB 3: PASTORAL STUDY METHOD & BACKUP -->
-  <section class="view" id="view-guide">
     <div class="card">
-      <h2 style="margin:0 0 6px;font-size:16px;">போதகப் பயிற்சி மாணவருக்கான 4-படி ஆய்வு முறை</h2>
-      <p style="margin:0 0 8px;font-size:13px;color:var(--mute);">ஒவ்வொரு நாளும் 'குறிப்பு' பொத்தானை அழுத்தி இந்த நான்கு கோணங்களில் சுருக்கமாக எழுதி சேமிக்கலாம்.</p>
+      <h2 style="margin:0 0 6px;font-size:16px;">போதகப் பயிற்சி 4-படி ஆய்வு முறை</h2>
       <div class="steps-grid">
-        <div class="step-box">
-          <h3>1. காலம் &amp; பின்னணி</h3>
-          <p>எந்த உடன்படிக்கை அல்லது அரசரின் காலத்தில் நடக்கிறது? யார் யாரிடம் பேசுகிறார்கள்?</p>
-        </div>
-        <div class="step-box">
-          <h3>2. தேவனின் பண்பு</h3>
-          <p>இன்றைய அதிகாரம் தேவனின் பரிசுத்தம், நீதி, இரக்கம் அல்லது உண்மைத்தன்மையை எப்படி வெளிப்படுத்துகிறது?</p>
-        </div>
-        <div class="step-box">
-          <h3>3. கிறிஸ்து இணைப்பு</h3>
-          <p>இப்பகுதி மேசியா வம்சாவளியையோ, சிலுவை மீட்பையோ எப்படி முன்னறிவிக்கிறது அல்லது நிறைவேற்றுகிறது?</p>
-        </div>
-        <div class="step-box">
-          <h3>4. பிரசங்கப் பாடம்</h3>
-          <p>சபைக்குப் போதிக்கக்கூடிய ஒரு முக்கிய நடைமுறை சத்தியமும் ஜெபக் குறிப்பும் என்ன?</p>
-        </div>
+        <div class="step-box"><h3>1. காலம் &amp; பின்னணி</h3><p>எந்த உடன்படிக்கை அல்லது அரசரின் காலத்தில் நடக்கிறது?</p></div>
+        <div class="step-box"><h3>2. தேவனின் பண்பு</h3><p>இன்றைய அதிகாரம் தேவனின் பரிசுத்தம், நீதி, இரக்கத்தை எப்படி காட்டுகிறது?</p></div>
+        <div class="step-box"><h3>3. கிறிஸ்து இணைப்பு</h3><p>மேசியா வம்சாவளியையோ சிலுவை மீட்பையோ எப்படி இணைக்கிறது?</p></div>
+        <div class="step-box"><h3>4. பிரசங்கப் பாடம்</h3><p>சபைக்குப் போதிக்கக்கூடிய மைய சத்தியமும் ஜெபக் குறிப்பும் என்ன?</p></div>
       </div>
     </div>
 
     <div class="card">
-      <h2 style="margin:0 0 6px;font-size:16px;">தொலைபேசியில் சேமிப்பு &amp; காப்புப்பிரதி (Backup)</h2>
-      <p style="margin:0 0 12px;font-size:13.5px;color:var(--ink-2);">உங்கள் டிக் (✓) பதிவுகளும் ஆய்வுக் குறிப்புகளும் உங்கள் தொலைபேசி உலாவியில் தானாகச் சேமிக்கப்படும். பாதுகாப்பாகக் காப்புப்பிரதி (Backup) எடுக்க அல்லது வேறு தொலைபேசிக்கு மாற்ற கீழே உள்ள பொத்தான்களைப் பயன்படுத்தவும்.</p>
-      <div class="today-actions">
-        <button type="button" class="btn-primary" id="exportBtn">⬇ காப்புப்பிரதி பதிவிறக்கு (JSON)</button>
-        <button type="button" class="btn-ghost" id="importBtn">⬆ காப்புப்பிரதி ஏற்று</button>
+      <h2 style="margin:0 0 6px;font-size:16px;">காப்புப்பிரதி (Backup &amp; Restore)</h2>
+      <div class="daily-bar" style="margin-top:8px;">
+        <button type="button" class="btn-primary" id="exportBtn">⬇ காப்புப்பிரதி (JSON)</button>
+        <button type="button" class="btn-ghost" id="importBtn">⬆ ஏற்று</button>
         <button type="button" class="btn-ghost btn-danger" id="resetBtn">↺ அனைத்தையும் அழி</button>
       </div>
       <input type="file" id="importFile" accept=".json,application/json" style="display:none;">
@@ -812,46 +834,58 @@ td { color: var(--ink-2); }
   </section>
 </div>
 
-<!-- Confirmation Modal -->
 <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
   <div class="modal">
     <h3 id="modalTitle">முன்னேற்றத்தை அழிக்கவா?</h3>
-    <p>இதுவரை நீங்கள் குறித்த அனைத்து வாசிப்பு டிக் (✓) பதிவுகளும் ஆய்வுக் குறிப்புகளும் அழிக்கப்படும். முதலில் காப்புப்பிரதி எடுத்துக்கொள்வது நல்லது.</p>
+    <p>இதுவரை நீங்கள் குறித்த அனைத்து வாசிப்பு டிக் (✓) பதிவுகளும் ஆய்வுக் குறிப்புகளும் அழிக்கப்படும்.</p>
     <div class="modal-actions">
       <button type="button" class="btn-ghost" id="cancelResetBtn">ரத்து செய்</button>
       <button type="button" class="btn-ghost btn-danger" id="confirmResetBtn">ஆம், அழி</button>
     </div>
   </div>
 </div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-const MONTHS = [{"num":1,"era_ta":"சிருஷ்டிப்பு, முற்பிதாக்கள் & விடுதலை","era_short":"1. முற்பிதாக்கள்","covenant":"ஆதாம் → நோவா → ஆபிரகாம் (வாக்குத்தத்த வம்சம்)","date_range_ta":"ஜனவரி 2 – பிப்ரவரி 1, 2027","date_range_short":"ஜன 2 – பிப் 1","testament":"OT","total_chapters":112,"narrative":"வேதாகம வரலாறு சிருஷ்டிப்பிலும், மனிதனின் வீழ்ச்சியிலும், 'ஸ்திரீயின் வித்து' என்ற முதல் மீட்பு வாக்குத்தத்தத்திலும் (ஆதி 3:15) தொடங்குகிறது. பாபேல் சிதறலுக்குப் பிறகு, முற்பிதாக்கள் காலத்தில் வாழ்ந்த யோபுவின் பாடுகளையும் தேவநீதியையும் வாசித்து, ஆபிரகாம்–ஈசாக்கு–யாக்கோபு–யோசேப்பு வம்சாவளி வழியே இஸ்ரவேல் எகிப்திலிருந்து மீட்கப்படுவதை முதல் மாதம் இணைக்கிறது.","pastoral_focus":["ஆதியாகமம் 3:15 மற்றும் 12:1–3-இல் தொடங்கும் மேசியா வம்சாவளி இழையை (சேத் → சேம் → ஆபிரகாம் → யூதா) குறித்துக் கொள்ளுங்கள்.","யோபு புத்தகத்தை ஆபிரகாம் காலப் பின்னணியில் வாசிப்பதன் மூலம், நியாயப்பிரமாணம் வருவதற்கு முன்பே தேவபக்தியும் பாடுகளின் இறையியலும் எவ்வாறு விளங்கின என்பதை ஆழமாகப் புரிந்து கொள்ளலாம்.","யாத்திராகமம் 12 (பஸ்கா ஆட்டுக்குட்டி) மற்றும் 20 (பத்து கற்பனைகள்) ஆகியவற்றை புதிய ஏற்பாட்டு மீட்பின் நிழலாக ஒப்பிட்டுக் குறிப்பெடுங்கள்."],"days":[{"id":1,"iso":"2027-01-02","date_ta":"ஜன 2","wk_ta":"சனி","reading":"ஆதியாகமம் 1–4","ch":4},{"id":2,"iso":"2027-01-03","date_ta":"ஜன 3","wk_ta":"ஞாயி","reading":"ஆதியாகமம் 5–8","ch":4},{"id":3,"iso":"2027-01-04","date_ta":"ஜன 4","wk_ta":"திங்","reading":"ஆதியாகமம் 9–11, யோபு 1","ch":4},{"id":4,"iso":"2027-01-05","date_ta":"ஜன 5","wk_ta":"செவ்","reading":"யோபு 2–5","ch":4},{"id":5,"iso":"2027-01-06","date_ta":"ஜன 6","wk_ta":"புத","reading":"யோபு 6–9","ch":4},{"id":6,"iso":"2027-01-07","date_ta":"ஜன 7","wk_ta":"வியா","reading":"யோபு 10–13","ch":4},{"id":7,"iso":"2027-01-08","date_ta":"ஜன 8","wk_ta":"வெள்","reading":"யோபு 14–17","ch":4},{"id":8,"iso":"2027-01-09","date_ta":"ஜன 9","wk_ta":"சனி","reading":"யோபு 18–21","ch":4},{"id":9,"iso":"2027-01-10","date_ta":"ஜன 10","wk_ta":"ஞாயி","reading":"யோபு 22–25","ch":4},{"id":10,"iso":"2027-01-11","date_ta":"ஜன 11","wk_ta":"திங்","reading":"யோபு 26–29","ch":4},{"id":11,"iso":"2027-01-12","date_ta":"ஜன 12","wk_ta":"செவ்","reading":"யோபு 30–33","ch":4},{"id":12,"iso":"2027-01-13","date_ta":"ஜன 13","wk_ta":"புத","reading":"யோபு 34–37","ch":4},{"id":13,"iso":"2027-01-14","date_ta":"ஜன 14","wk_ta":"வியா","reading":"யோபு 38–41","ch":4},{"id":14,"iso":"2027-01-15","date_ta":"ஜன 15","wk_ta":"வெள்","reading":"யோபு 42, ஆதியாகமம் 12–14","ch":4},{"id":15,"iso":"2027-01-16","date_ta":"ஜன 16","wk_ta":"சனி","reading":"ஆதியாகமம் 15–18","ch":4},{"id":16,"iso":"2027-01-17","date_ta":"ஜன 17","wk_ta":"ஞாயி","reading":"ஆதியாகமம் 19–22","ch":4},{"id":17,"iso":"2027-01-18","date_ta":"ஜன 18","wk_ta":"திங்","reading":"ஆதியாகமம் 23–26","ch":4},{"id":18,"iso":"2027-01-19","date_ta":"ஜன 19","wk_ta":"செவ்","reading":"ஆதியாகமம் 27–30","ch":4},{"id":19,"iso":"2027-01-20","date_ta":"ஜன 20","wk_ta":"புத","reading":"ஆதியாகமம் 31–34","ch":4},{"id":20,"iso":"2027-01-21","date_ta":"ஜன 21","wk_ta":"வியா","reading":"ஆதியாகமம் 35–37","ch":3},{"id":21,"iso":"2027-01-22","date_ta":"ஜன 22","wk_ta":"வெள்","reading":"ஆதியாகமம் 38–40","ch":3},{"id":22,"iso":"2027-01-23","date_ta":"ஜன 23","wk_ta":"சனி","reading":"ஆதியாகமம் 41–43","ch":3},{"id":23,"iso":"2027-01-24","date_ta":"ஜன 24","wk_ta":"ஞாயி","reading":"ஆதியாகமம் 44–46","ch":3},{"id":24,"iso":"2027-01-25","date_ta":"ஜன 25","wk_ta":"திங்","reading":"ஆதியாகமம் 47–49","ch":3},{"id":25,"iso":"2027-01-26","date_ta":"ஜன 26","wk_ta":"செவ்","reading":"ஆதியாகமம் 50, யாத்திராகமம் 1–2","ch":3},{"id":26,"iso":"2027-01-27","date_ta":"ஜன 27","wk_ta":"புத","reading":"யாத்திராகமம் 3–5","ch":3},{"id":27,"iso":"2027-01-28","date_ta":"ஜன 28","wk_ta":"வியா","reading":"யாத்திராகமம் 6–8","ch":3},{"id":28,"iso":"2027-01-29","date_ta":"ஜன 29","wk_ta":"வெள்","reading":"யாத்திராகமம் 9–11","ch":3},{"id":29,"iso":"2027-01-30","date_ta":"ஜன 30","wk_ta":"சனி","reading":"யாத்திராகமம் 12–14","ch":3},{"id":30,"iso":"2027-01-31","date_ta":"ஜன 31","wk_ta":"ஞாயி","reading":"யாத்திராகமம் 15–17","ch":3},{"id":31,"iso":"2027-02-01","date_ta":"பிப் 1","wk_ta":"திங்","reading":"யாத்திராகமம் 18–20","ch":3}]},{"num":2,"era_ta":"சீனாய் உடன்படிக்கை & வனாந்திரப் பயணம்","era_short":"2. சீனாய் & வனாந்திரம்","covenant":"மோசேயின் உடன்படிக்கை & ஆசாரியத்துவம்","date_range_ta":"பிப்ரவரி 2 – மார்ச் 1, 2027","date_range_short":"பிப் 2 – மார் 1","testament":"OT","total_chapters":118,"narrative":"எகிப்திலிருந்து விடுவிக்கப்பட்ட இஸ்ரவேல் ஜனத்தை தேவன் சீனாய் மலையில் தமது பரிசுத்த ஜாதியாக உருவாக்குகிறார். ஆசரிப்புக் கூடாரம், பலிகளின் முறைமை, வனாந்திரத்தின் நாற்பது ஆண்டு சோதனைகள், மோசேயின் ஜெபம் (சங்கீதம் 90), மற்றும் கானான் எல்லையில் உடன்படிக்கை புதுப்பிக்கப்படுதல் ஆகியவை இம்மாதத்தில் தொடர்ச்சியாக வருகின்றன.","pastoral_focus":["லேவியராகமத்தின் ஐந்து பலிகள் மற்றும் பாவநிவாரண நாள் (அதி 16) எவ்வாறு எபிரெயர் நிருபத்தில் கிறிஸ்துவின் ஒரே பலிக்கு முன்னடையாளமாகின்றன என்பதைப் பட்டியலிடுங்கள்.","எண்ணாகமத்தில் அவிசுவாசத்தின் விளைவுகளையும், கர்த்தருடைய உண்மைத்தன்மையையும் போதகப் பிரசங்கப் பாடங்களாகத் தொகுத்தெடுங்கள்.","உபாகமம் முழுவதையும் 'கீழ்ப்படிதலின் ஆசீர்வாதம் – மீறுதலின் சாபம்' என்ற உடன்படிக்கை சட்டகத்தில் வாசியுங்கள்; பின்வரும் தீர்க்கதரிசிகள் அனைவரும் உபாகமத்தை அடிப்படையாகக் கொண்டே பேசினர்."],"days":[{"id":32,"iso":"2027-02-02","date_ta":"பிப் 2","wk_ta":"செவ்","reading":"யாத்திராகமம் 21–25","ch":5},{"id":33,"iso":"2027-02-03","date_ta":"பிப் 3","wk_ta":"புத","reading":"யாத்திராகமம் 26–30","ch":5},{"id":34,"iso":"2027-02-04","date_ta":"பிப் 4","wk_ta":"வியா","reading":"யாத்திராகமம் 31–35","ch":5},{"id":35,"iso":"2027-02-05","date_ta":"பிப் 5","wk_ta":"வெள்","reading":"யாத்திராகமம் 36–40","ch":5},{"id":36,"iso":"2027-02-06","date_ta":"பிப் 6","wk_ta":"சனி","reading":"லேவியராகமம் 1–5","ch":5},{"id":37,"iso":"2027-02-07","date_ta":"பிப் 7","wk_ta":"ஞாயி","reading":"லேவியராகமம் 6–10","ch":5},{"id":38,"iso":"2027-02-08","date_ta":"பிப் 8","wk_ta":"திங்","reading":"லேவியராகமம் 11–14","ch":4},{"id":39,"iso":"2027-02-09","date_ta":"பிப் 9","wk_ta":"செவ்","reading":"லேவியராகமம் 15–18","ch":4},{"id":40,"iso":"2027-02-10","date_ta":"பிப் 10","wk_ta":"புத","reading":"லேவியராகமம் 19–22","ch":4},{"id":41,"iso":"2027-02-11","date_ta":"பிப் 11","wk_ta":"வியா","reading":"லேவியராகமம் 23–26","ch":4},{"id":42,"iso":"2027-02-12","date_ta":"பிப் 12","wk_ta":"வெள்","reading":"லேவியராகமம் 27, எண்ணாகமம் 1–3","ch":4},{"id":43,"iso":"2027-02-13","date_ta":"பிப் 13","wk_ta":"சனி","reading":"எண்ணாகமம் 4–7","ch":4},{"id":44,"iso":"2027-02-14","date_ta":"பிப் 14","wk_ta":"ஞாயி","reading":"எண்ணாகமம் 8–11","ch":4},{"id":45,"iso":"2027-02-15","date_ta":"பிப் 15","wk_ta":"திங்","reading":"எண்ணாகமம் 12–15","ch":4},{"id":46,"iso":"2027-02-16","date_ta":"பிப் 16","wk_ta":"செவ்","reading":"எண்ணாகமம் 16–19","ch":4},{"id":47,"iso":"2027-02-17","date_ta":"பிப் 17","wk_ta":"புத","reading":"எண்ணாகமம் 20–23","ch":4},{"id":48,"iso":"2027-02-18","date_ta":"பிப் 18","wk_ta":"வியா","reading":"எண்ணாகமம் 24–27","ch":4},{"id":49,"iso":"2027-02-19","date_ta":"பிப் 19","wk_ta":"வெள்","reading":"எண்ணாகமம் 28–31","ch":4},{"id":50,"iso":"2027-02-20","date_ta":"பிப் 20","wk_ta":"சனி","reading":"எண்ணாகமம் 32–35","ch":4},{"id":51,"iso":"2027-02-21","date_ta":"பிப் 21","wk_ta":"ஞாயி","reading":"எண்ணாகமம் 36, சங்கீதம் 90, உபாகமம் 1–2","ch":4},{"id":52,"iso":"2027-02-22","date_ta":"பிப் 22","wk_ta":"திங்","reading":"உபாகமம் 3–6","ch":4},{"id":53,"iso":"2027-02-23","date_ta":"பிப் 23","wk_ta":"செவ்","reading":"உபாகமம் 7–10","ch":4},{"id":54,"iso":"2027-02-24","date_ta":"பிப் 24","wk_ta":"புத","reading":"உபாகமம் 11–14","ch":4},{"id":55,"iso":"2027-02-25","date_ta":"பிப் 25","wk_ta":"வியா","reading":"உபாகமம் 15–18","ch":4},{"id":56,"iso":"2027-02-26","date_ta":"பிப் 26","wk_ta":"வெள்","reading":"உபாகமம் 19–22","ch":4},{"id":57,"iso":"2027-02-27","date_ta":"பிப் 27","wk_ta":"சனி","reading":"உபாகமம் 23–26","ch":4},{"id":58,"iso":"2027-02-28","date_ta":"பிப் 28","wk_ta":"ஞாயி","reading":"உபாகமம் 27–30","ch":4},{"id":59,"iso":"2027-03-01","date_ta":"மார் 1","wk_ta":"திங்","reading":"உபாகமம் 31–34","ch":4}]},{"num":3,"era_ta":"கானான் சுதந்தரிப்பு, நியாயாதிபதிகள் & ராஜ்ய உதயம்","era_short":"3. கானான் & தாவீது","covenant":"யூதா கோத்திரம் → போவாஸ் → ஈசாய் → தாவீது","date_range_ta":"மார்ச் 2 – ஏப்ரல் 1, 2027","date_range_short":"மார் 2 – ஏப் 1","testament":"OT","total_chapters":114,"narrative":"வாக்குத்தத்த தேசத்தைச் சுதந்தரித்த பிறகு, 'இஸ்ரவேலில் ராஜா இல்லாத' இருண்ட நியாயாதிபதிகள் காலத்திலும் தேவன் ரூத் வழியே தாவீதின் வம்சாவளியைப் பாதுகாக்கிறார். சாமுவேல் தீர்க்கதரிசியின் ஊழியம், சவுலின் வீழ்ச்சி, 1 நாளாகமத்தின் ஆதாம் முதல் தாவீது வரையிலான வம்சாவளிப் பட்டியல் மற்றும் தாவீதின் ஆட்சி இம்மாதத்தில் தெளிவாக இணைகின்றன.","pastoral_focus":["நியாயாதிபதிகள் புத்தகத்தில் காணப்படும் 'பாவம் → அடிமைத்தனம் → கூக்குரல் → இரட்சிப்பு' என்ற சுழற்சியை சபை வரலாற்றுடன் ஒப்பிட்டுப் பாருங்கள்.","ரூத் புத்தகத்தை இனம்கடந்த கிருபைக்கும், 'சுதந்தரவாளி மீட்பர்' (Kinsman-Redeemer) என்ற கிறிஸ்துவின் பண்புக்கும் மாதிரியாகப் படியுங்கள்.","2 சாமுவேல் 7-இல் கொடுக்கப்படும் தாவீதின் நித்திய ராஜ்ய உடன்படிக்கை (Davidic Covenant) வேதாகமத்தின் மையத் தூண்களில் ஒன்றாகும்."],"days":[{"id":60,"iso":"2027-03-02","date_ta":"மார் 2","wk_ta":"செவ்","reading":"யோசுவா 1–4","ch":4},{"id":61,"iso":"2027-03-03","date_ta":"மார் 3","wk_ta":"புத","reading":"யோசுவா 5–8","ch":4},{"id":62,"iso":"2027-03-04","date_ta":"மார் 4","wk_ta":"வியா","reading":"யோசுவா 9–12","ch":4},{"id":63,"iso":"2027-03-05","date_ta":"மார் 5","wk_ta":"வெள்","reading":"யோசுவா 13–16","ch":4},{"id":64,"iso":"2027-03-06","date_ta":"மார் 6","wk_ta":"சனி","reading":"யோசுவா 17–20","ch":4},{"id":65,"iso":"2027-03-07","date_ta":"மார் 7","wk_ta":"ஞாயி","reading":"யோசுவா 21–24","ch":4},{"id":66,"iso":"2027-03-08","date_ta":"மார் 8","wk_ta":"திங்","reading":"நியாயாதிபதிகள் 1–4","ch":4},{"id":67,"iso":"2027-03-09","date_ta":"மார் 9","wk_ta":"செவ்","reading":"நியாயாதிபதிகள் 5–8","ch":4},{"id":68,"iso":"2027-03-10","date_ta":"மார் 10","wk_ta":"புத","reading":"நியாயாதிபதிகள் 9–12","ch":4},{"id":69,"iso":"2027-03-11","date_ta":"மார் 11","wk_ta":"வியா","reading":"நியாயாதிபதிகள் 13–16","ch":4},{"id":70,"iso":"2027-03-12","date_ta":"மார் 12","wk_ta":"வெள்","reading":"நியாயாதிபதிகள் 17–20","ch":4},{"id":71,"iso":"2027-03-13","date_ta":"மார் 13","wk_ta":"சனி","reading":"நியாயாதிபதிகள் 21, ரூத் 1–3","ch":4},{"id":72,"iso":"2027-03-14","date_ta":"மார் 14","wk_ta":"ஞாயி","reading":"ரூத் 4, 1 சாமுவேல் 1–3","ch":4},{"id":73,"iso":"2027-03-15","date_ta":"மார் 15","wk_ta":"திங்","reading":"1 சாமுவேல் 4–7","ch":4},{"id":74,"iso":"2027-03-16","date_ta":"மார் 16","wk_ta":"செவ்","reading":"1 சாமுவேல் 8–11","ch":4},{"id":75,"iso":"2027-03-17","date_ta":"மார் 17","wk_ta":"புத","reading":"1 சாமுவேல் 12–15","ch":4},{"id":76,"iso":"2027-03-18","date_ta":"மார் 18","wk_ta":"வியா","reading":"1 சாமுவேல் 16–19","ch":4},{"id":77,"iso":"2027-03-19","date_ta":"மார் 19","wk_ta":"வெள்","reading":"1 சாமுவேல் 20–23","ch":4},{"id":78,"iso":"2027-03-20","date_ta":"மார் 20","wk_ta":"சனி","reading":"1 சாமுவேல் 24–27","ch":4},{"id":79,"iso":"2027-03-21","date_ta":"மார் 21","wk_ta":"ஞாயி","reading":"1 சாமுவேல் 28–31","ch":4},{"id":80,"iso":"2027-03-22","date_ta":"மார் 22","wk_ta":"திங்","reading":"1 நாளாகமம் 1–4","ch":4},{"id":81,"iso":"2027-03-23","date_ta":"மார் 23","wk_ta":"செவ்","reading":"1 நாளாகமம் 5–7","ch":3},{"id":82,"iso":"2027-03-24","date_ta":"மார் 24","wk_ta":"புத","reading":"1 நாளாகமம் 8–10","ch":3},{"id":83,"iso":"2027-03-25","date_ta":"மார் 25","wk_ta":"வியா","reading":"2 சாமுவேல் 1–3","ch":3},{"id":84,"iso":"2027-03-26","date_ta":"மார் 26","wk_ta":"வெள்","reading":"2 சாமுவேல் 4–6","ch":3},{"id":85,"iso":"2027-03-27","date_ta":"மார் 27","wk_ta":"சனி","reading":"2 சாமுவேல் 7–9","ch":3},{"id":86,"iso":"2027-03-28","date_ta":"மார் 28","wk_ta":"ஞாயி","reading":"2 சாமுவேல் 10–12","ch":3},{"id":87,"iso":"2027-03-29","date_ta":"மார் 29","wk_ta":"திங்","reading":"2 சாமுவேல் 13–15","ch":3},{"id":88,"iso":"2027-03-30","date_ta":"மார் 30","wk_ta":"செவ்","reading":"2 சாமுவேல் 16–18","ch":3},{"id":89,"iso":"2027-03-31","date_ta":"மார் 31","wk_ta":"புத","reading":"2 சாமுவேல் 19–21","ch":3},{"id":90,"iso":"2027-04-01","date_ta":"ஏப் 1","wk_ta":"வியா","reading":"2 சாமுவேல் 22–24","ch":3}]},{"num":4,"era_ta":"தாவீதின் ஆலய ஆயத்தம் & ஆராதனை சங்கீதங்கள்","era_short":"4. சங்கீத ஆராதனை","covenant":"சீயோன் ஆராதனை & மேசியா தீர்க்கதரிசன சங்கீதங்கள்","date_range_ta":"ஏப்ரல் 2 – மே 1, 2027","date_range_short":"ஏப் 2 – மே 1","testament":"OT","total_chapters":124,"narrative":"தாவீது எருசலேமிற்கு உடன்படிக்கைப் பெட்டியைக் கொண்டு வந்து ஆலய ஆராதனையை ஒழுங்குபடுத்திய வரலாற்றுப் பின்னணியோடு (1 நாளாகமம் 11–29) சங்கீதங்களை இணைத்து வாசிக்கும்போது, ஒவ்வொரு சங்கீதமும் வெறும் பாடலாக அல்லாமல் உயிரோட்டமான வரலாற்று ஜெபமாகப் புரியும்.","pastoral_focus":["மேசியா சங்கீதங்களை (சங் 2, 16, 22, 45, 72, 89) தனியாக அடையாளப்படுத்தி, புதிய ஏற்பாட்டில் அவை எவ்வாறு மேற்கோள் காட்டப்பட்டுள்ளன என்பதைக் குறித்துக் கொள்ளுங்கள்.","புலம்பல் சங்கீதங்கள், நன்றி சங்கீதங்கள், ராஜரீக சங்கீதங்கள் எனப் பிரித்துப் படிப்பது போதகரின் ஆலோசனை (Pastoral Counseling) மற்றும் ஆராதனை வழிநடத்துதலுக்குப் பெரிதும் உதவும்."],"days":[{"id":91,"iso":"2027-04-02","date_ta":"ஏப் 2","wk_ta":"வெள்","reading":"1 நாளாகமம் 11–15","ch":5},{"id":92,"iso":"2027-04-03","date_ta":"ஏப் 3","wk_ta":"சனி","reading":"1 நாளாகமம் 16–20","ch":5},{"id":93,"iso":"2027-04-04","date_ta":"ஏப் 4","wk_ta":"ஞாயி","reading":"1 நாளாகமம் 21–25","ch":5},{"id":94,"iso":"2027-04-05","date_ta":"ஏப் 5","wk_ta":"திங்","reading":"1 நாளாகமம் 26–29, சங்கீதம் 1","ch":5},{"id":95,"iso":"2027-04-06","date_ta":"ஏப் 6","wk_ta":"செவ்","reading":"சங்கீதம் 2–5","ch":4},{"id":96,"iso":"2027-04-07","date_ta":"ஏப் 7","wk_ta":"புத","reading":"சங்கீதம் 6–9","ch":4},{"id":97,"iso":"2027-04-08","date_ta":"ஏப் 8","wk_ta":"வியா","reading":"சங்கீதம் 10–13","ch":4},{"id":98,"iso":"2027-04-09","date_ta":"ஏப் 9","wk_ta":"வெள்","reading":"சங்கீதம் 14–17","ch":4},{"id":99,"iso":"2027-04-10","date_ta":"ஏப் 10","wk_ta":"சனி","reading":"சங்கீதம் 18–21","ch":4},{"id":100,"iso":"2027-04-11","date_ta":"ஏப் 11","wk_ta":"ஞாயி","reading":"சங்கீதம் 22–25","ch":4},{"id":101,"iso":"2027-04-12","date_ta":"ஏப் 12","wk_ta":"திங்","reading":"சங்கீதம் 26–29","ch":4},{"id":102,"iso":"2027-04-13","date_ta":"ஏப் 13","wk_ta":"செவ்","reading":"சங்கீதம் 30–33","ch":4},{"id":103,"iso":"2027-04-14","date_ta":"ஏப் 14","wk_ta":"புத","reading":"சங்கீதம் 34–37","ch":4},{"id":104,"iso":"2027-04-15","date_ta":"ஏப் 15","wk_ta":"வியா","reading":"சங்கீதம் 38–41","ch":4},{"id":105,"iso":"2027-04-16","date_ta":"ஏப் 16","wk_ta":"வெள்","reading":"சங்கீதம் 42–45","ch":4},{"id":106,"iso":"2027-04-17","date_ta":"ஏப் 17","wk_ta":"சனி","reading":"சங்கீதம் 46–49","ch":4},{"id":107,"iso":"2027-04-18","date_ta":"ஏப் 18","wk_ta":"ஞாயி","reading":"சங்கீதம் 50–53","ch":4},{"id":108,"iso":"2027-04-19","date_ta":"ஏப் 19","wk_ta":"திங்","reading":"சங்கீதம் 54–57","ch":4},{"id":109,"iso":"2027-04-20","date_ta":"ஏப் 20","wk_ta":"செவ்","reading":"சங்கீதம் 58–61","ch":4},{"id":110,"iso":"2027-04-21","date_ta":"ஏப் 21","wk_ta":"புத","reading":"சங்கீதம் 62–65","ch":4},{"id":111,"iso":"2027-04-22","date_ta":"ஏப் 22","wk_ta":"வியா","reading":"சங்கீதம் 66–69","ch":4},{"id":112,"iso":"2027-04-23","date_ta":"ஏப் 23","wk_ta":"வெள்","reading":"சங்கீதம் 70–73","ch":4},{"id":113,"iso":"2027-04-24","date_ta":"ஏப் 24","wk_ta":"சனி","reading":"சங்கீதம் 74–77","ch":4},{"id":114,"iso":"2027-04-25","date_ta":"ஏப் 25","wk_ta":"ஞாயி","reading":"சங்கீதம் 78–81","ch":4},{"id":115,"iso":"2027-04-26","date_ta":"ஏப் 26","wk_ta":"திங்","reading":"சங்கீதம் 82–85","ch":4},{"id":116,"iso":"2027-04-27","date_ta":"ஏப் 27","wk_ta":"செவ்","reading":"சங்கீதம் 86–89","ch":4},{"id":117,"iso":"2027-04-28","date_ta":"ஏப் 28","wk_ta":"புத","reading":"சங்கீதம் 91–94","ch":4},{"id":118,"iso":"2027-04-29","date_ta":"ஏப் 29","wk_ta":"வியா","reading":"சங்கீதம் 95–98","ch":4},{"id":119,"iso":"2027-04-30","date_ta":"ஏப் 30","wk_ta":"வெள்","reading":"சங்கீதம் 99–102","ch":4},{"id":120,"iso":"2027-05-01","date_ta":"மே 1","wk_ta":"சனி","reading":"சங்கீதம் 103–106","ch":4}]},{"num":5,"era_ta":"சாலொமோனின் ஐக்கிய ராஜ்யம் & ஞான இலக்கியங்கள்","era_short":"5. சாலொமோன் & ஞானம்","covenant":"ஆலய பிரதிஷ்டை & தேவபயத்தின் ஞானம்","date_range_ta":"மே 2 – ஜூன் 1, 2027","date_range_short":"மே 2 – ஜூன் 1","testament":"OT","total_chapters":115,"narrative":"ஆரோகண சங்கீதங்கள் மற்றும் துதி சங்கீதங்களை (107–150) நிறைவு செய்து, சாலொமோன் ஆலயத்தைக் கட்டிய பொற்காலத்திற்குள் நுழைகிறோம். சாலொமோனின் வரலாற்றோடு நீதிமொழிகள், பிரசங்கி, உன்னதப்பாட்டு ஆகிய ஞானப் புத்தகங்களை உடனடியாகப் படிப்பது, ஞானம் என்றால் என்ன என்பதையும், ராஜாவின் இறுதிக்கால விழுகை தரும் எச்சரிக்கையையும் உணர்த்துகிறது.","pastoral_focus":["சங்கீதம் 119-க்கு ஒரு முழு நாள் ஒதுக்கப்பட்டுள்ளது; வேத வசனத்தின் எட்டு மறுபெயர்களை (வேதம், சாட்சி, கட்டளை, பிரமாணம்...) தியானியுங்கள்.","நீதிமொழிகள் நடைமுறை வாழ்வையும், பிரசங்கி உலக மாயையையும், உன்னதப்பாட்டு உடன்படிக்கை அன்பையும் எவ்வாறு சமநிலையில் போதிக்கின்றன என்பதை ஒப்பிடுங்கள்.","1 இராஜாக்கள் 11-இல் சாலொமோனின் இருதயம் விலகிய விதம், ஆவிக்குரிய தலைவர்களுக்கு முக்கியமான எச்சரிக்கை."],"days":[{"id":121,"iso":"2027-05-02","date_ta":"மே 2","wk_ta":"ஞாயி","reading":"சங்கீதம் 107–110","ch":4},{"id":122,"iso":"2027-05-03","date_ta":"மே 3","wk_ta":"திங்","reading":"சங்கீதம் 111–114","ch":4},{"id":123,"iso":"2027-05-04","date_ta":"மே 4","wk_ta":"செவ்","reading":"சங்கீதம் 115–118","ch":4},{"id":124,"iso":"2027-05-05","date_ta":"மே 5","wk_ta":"புத","reading":"சங்கீதம் 119","ch":1},{"id":125,"iso":"2027-05-06","date_ta":"மே 6","wk_ta":"வியா","reading":"சங்கீதம் 120–123","ch":4},{"id":126,"iso":"2027-05-07","date_ta":"மே 7","wk_ta":"வெள்","reading":"சங்கீதம் 124–127","ch":4},{"id":127,"iso":"2027-05-08","date_ta":"மே 8","wk_ta":"சனி","reading":"சங்கீதம் 128–131","ch":4},{"id":128,"iso":"2027-05-09","date_ta":"மே 9","wk_ta":"ஞாயி","reading":"சங்கீதம் 132–135","ch":4},{"id":129,"iso":"2027-05-10","date_ta":"மே 10","wk_ta":"திங்","reading":"சங்கீதம் 136–139","ch":4},{"id":130,"iso":"2027-05-11","date_ta":"மே 11","wk_ta":"செவ்","reading":"சங்கீதம் 140–143","ch":4},{"id":131,"iso":"2027-05-12","date_ta":"மே 12","wk_ta":"புத","reading":"சங்கீதம் 144–147","ch":4},{"id":132,"iso":"2027-05-13","date_ta":"மே 13","wk_ta":"வியா","reading":"சங்கீதம் 148–150, 1 இராஜாக்கள் 1","ch":4},{"id":133,"iso":"2027-05-14","date_ta":"மே 14","wk_ta":"வெள்","reading":"1 இராஜாக்கள் 2–5","ch":4},{"id":134,"iso":"2027-05-15","date_ta":"மே 15","wk_ta":"சனி","reading":"1 இராஜாக்கள் 6–9","ch":4},{"id":135,"iso":"2027-05-16","date_ta":"மே 16","wk_ta":"ஞாயி","reading":"1 இராஜாக்கள் 10–11, 2 நாளாகமம் 1–2","ch":4},{"id":136,"iso":"2027-05-17","date_ta":"மே 17","wk_ta":"திங்","reading":"2 நாளாகமம் 3–6","ch":4},{"id":137,"iso":"2027-05-18","date_ta":"மே 18","wk_ta":"செவ்","reading":"2 நாளாகமம் 7–9, நீதிமொழிகள் 1","ch":4},{"id":138,"iso":"2027-05-19","date_ta":"மே 19","wk_ta":"புத","reading":"நீதிமொழிகள் 2–5","ch":4},{"id":139,"iso":"2027-05-20","date_ta":"மே 20","wk_ta":"வியா","reading":"நீதிமொழிகள் 6–9","ch":4},{"id":140,"iso":"2027-05-21","date_ta":"மே 21","wk_ta":"வெள்","reading":"நீதிமொழிகள் 10–13","ch":4},{"id":141,"iso":"2027-05-22","date_ta":"மே 22","wk_ta":"சனி","reading":"நீதிமொழிகள் 14–17","ch":4},{"id":142,"iso":"2027-05-23","date_ta":"மே 23","wk_ta":"ஞாயி","reading":"நீதிமொழிகள் 18–21","ch":4},{"id":143,"iso":"2027-05-24","date_ta":"மே 24","wk_ta":"திங்","reading":"நீதிமொழிகள் 22–25","ch":4},{"id":144,"iso":"2027-05-25","date_ta":"மே 25","wk_ta":"செவ்","reading":"நீதிமொழிகள் 26–29","ch":4},{"id":145,"iso":"2027-05-26","date_ta":"மே 26","wk_ta":"புத","reading":"நீதிமொழிகள் 30–31, பிரசங்கி 1–2","ch":4},{"id":146,"iso":"2027-05-27","date_ta":"மே 27","wk_ta":"வியா","reading":"பிரசங்கி 3–5","ch":3},{"id":147,"iso":"2027-05-28","date_ta":"மே 28","wk_ta":"வெள்","reading":"பிரசங்கி 6–8","ch":3},{"id":148,"iso":"2027-05-29","date_ta":"மே 29","wk_ta":"சனி","reading":"பிரசங்கி 9–11","ch":3},{"id":149,"iso":"2027-05-30","date_ta":"மே 30","wk_ta":"ஞாயி","reading":"பிரசங்கி 12, உன்னதப்பாட்டு 1–2","ch":3},{"id":150,"iso":"2027-05-31","date_ta":"மே 31","wk_ta":"திங்","reading":"உன்னதப்பாட்டு 3–5","ch":3},{"id":151,"iso":"2027-06-01","date_ta":"ஜூன் 1","wk_ta":"செவ்","reading":"உன்னதப்பாட்டு 6–8","ch":3}]},{"num":6,"era_ta":"பிளவுபட்ட ராஜ்யம் & அசீரிய கால தீர்க்கதரிசிகள்","era_short":"6. பிளவு & அசீரிய காலம்","covenant":"வடக்கு இஸ்ரவேலின் வீழ்ச்சி & மீதியானோர் வாக்குத்தத்தம்","date_range_ta":"ஜூன் 2 – ஜூலை 1, 2027","date_range_short":"ஜூன் 2 – ஜூலை 1","testament":"OT","total_chapters":124,"narrative":"கி.மு. 931-இல் ராஜ்யம் வடக்கு (இஸ்ரவேல் – 10 கோத்திரம்) மற்றும் தெற்கு (யூதா – 2 கோத்திரம்) என இரண்டாகப் பிளவுபடுகிறது. எலியா–எலிசா ஊழியத்திற்குப் பிறகு, கி.மு. 722-இல் அசீரியா சமாரியாவை வீழ்த்துவதற்கு முன்பு தேவன் அனுப்பிய தீர்க்கதரிசிகளை (யோனா, ஆமோஸ், ஓசியா, மீகா, ஏசாயா) அந்தந்த அரசர்களின் காலத்தோடு இணைத்து வாசிக்கிறோம்.","pastoral_focus":["தீர்க்கதரிசிகள் வெறும் எதிர்காலம் சொல்பவர்கள் அல்ல; அவர்கள் 'உடன்படிக்கை வழக்குரைஞர்கள்' (Covenant Prosecutors) என்பதை ஆமோஸ் மற்றும் ஓசியா வழியே காணுங்கள்.","வடக்கு இஸ்ரவேல் கி.மு. 722-இல் வீழ்ந்தபோதும், யூதாவில் தாவீதின் விளக்கு (மேசியா வம்சம்) ஏன் அணைந்து போகவில்லை என்பதை மீகா 5:2 மற்றும் ஏசாயா 7, 9, 11-இல் ஆழமாகப் படியுங்கள்."],"days":[{"id":152,"iso":"2027-06-02","date_ta":"ஜூன் 2","wk_ta":"புத","reading":"1 இராஜாக்கள் 12–16","ch":5},{"id":153,"iso":"2027-06-03","date_ta":"ஜூன் 3","wk_ta":"வியா","reading":"1 இராஜாக்கள் 17–21","ch":5},{"id":154,"iso":"2027-06-04","date_ta":"ஜூன் 4","wk_ta":"வெள்","reading":"1 இராஜாக்கள் 22, 2 நாளாகமம் 10–13","ch":5},{"id":155,"iso":"2027-06-05","date_ta":"ஜூன் 5","wk_ta":"சனி","reading":"2 நாளாகமம் 14–18","ch":5},{"id":156,"iso":"2027-06-06","date_ta":"ஜூன் 6","wk_ta":"ஞாயி","reading":"2 நாளாகமம் 19–22","ch":4},{"id":157,"iso":"2027-06-07","date_ta":"ஜூன் 7","wk_ta":"திங்","reading":"2 நாளாகமம் 23–26","ch":4},{"id":158,"iso":"2027-06-08","date_ta":"ஜூன் 8","wk_ta":"செவ்","reading":"2 நாளாகமம் 27–28, ஒபதியா, யோவேல் 1","ch":4},{"id":159,"iso":"2027-06-09","date_ta":"ஜூன் 9","wk_ta":"புத","reading":"யோவேல் 2–3, யோனா 1–2","ch":4},{"id":160,"iso":"2027-06-10","date_ta":"ஜூன் 10","wk_ta":"வியா","reading":"யோனா 3–4, ஆமோஸ் 1–2","ch":4},{"id":161,"iso":"2027-06-11","date_ta":"ஜூன் 11","wk_ta":"வெள்","reading":"ஆமோஸ் 3–6","ch":4},{"id":162,"iso":"2027-06-12","date_ta":"ஜூன் 12","wk_ta":"சனி","reading":"ஆமோஸ் 7–9, ஓசியா 1","ch":4},{"id":163,"iso":"2027-06-13","date_ta":"ஜூன் 13","wk_ta":"ஞாயி","reading":"ஓசியா 2–5","ch":4},{"id":164,"iso":"2027-06-14","date_ta":"ஜூன் 14","wk_ta":"திங்","reading":"ஓசியா 6–9","ch":4},{"id":165,"iso":"2027-06-15","date_ta":"ஜூன் 15","wk_ta":"செவ்","reading":"ஓசியா 10–13","ch":4},{"id":166,"iso":"2027-06-16","date_ta":"ஜூன் 16","wk_ta":"புத","reading":"ஓசியா 14, 2 இராஜாக்கள் 1–3","ch":4},{"id":167,"iso":"2027-06-17","date_ta":"ஜூன் 17","wk_ta":"வியா","reading":"2 இராஜாக்கள் 4–7","ch":4},{"id":168,"iso":"2027-06-18","date_ta":"ஜூன் 18","wk_ta":"வெள்","reading":"2 இராஜாக்கள் 8–11","ch":4},{"id":169,"iso":"2027-06-19","date_ta":"ஜூன் 19","wk_ta":"சனி","reading":"2 இராஜாக்கள் 12–15","ch":4},{"id":170,"iso":"2027-06-20","date_ta":"ஜூன் 20","wk_ta":"ஞாயி","reading":"2 இராஜாக்கள் 16–17, மீகா 1–2","ch":4},{"id":171,"iso":"2027-06-21","date_ta":"ஜூன் 21","wk_ta":"திங்","reading":"மீகா 3–6","ch":4},{"id":172,"iso":"2027-06-22","date_ta":"ஜூன் 22","wk_ta":"செவ்","reading":"மீகா 7, ஏசாயா 1–3","ch":4},{"id":173,"iso":"2027-06-23","date_ta":"ஜூன் 23","wk_ta":"புத","reading":"ஏசாயா 4–7","ch":4},{"id":174,"iso":"2027-06-24","date_ta":"ஜூன் 24","wk_ta":"வியா","reading":"ஏசாயா 8–11","ch":4},{"id":175,"iso":"2027-06-25","date_ta":"ஜூன் 25","wk_ta":"வெள்","reading":"ஏசாயா 12–15","ch":4},{"id":176,"iso":"2027-06-26","date_ta":"ஜூன் 26","wk_ta":"சனி","reading":"ஏசாயா 16–19","ch":4},{"id":177,"iso":"2027-06-27","date_ta":"ஜூன் 27","wk_ta":"ஞாயி","reading":"ஏசாயா 20–23","ch":4},{"id":178,"iso":"2027-06-28","date_ta":"ஜூன் 28","wk_ta":"திங்","reading":"ஏசாயா 24–27","ch":4},{"id":179,"iso":"2027-06-29","date_ta":"ஜூன் 29","wk_ta":"செவ்","reading":"ஏசாயா 28–31","ch":4},{"id":180,"iso":"2027-06-30","date_ta":"ஜூன் 30","wk_ta":"புத","reading":"ஏசாயா 32–35","ch":4},{"id":181,"iso":"2027-07-01","date_ta":"ஜூலை 1","wk_ta":"வியா","reading":"ஏசாயா 36–39","ch":4}]},{"num":7,"era_ta":"யூதாவின் இறுதி அரசர்கள் & பாபிலோனிய எச்சரிக்கை","era_short":"7. யூதாவின் வீழ்ச்சி","covenant":"புதிய உடன்படிக்கை வாக்குத்தத்தம் (எரேமியா 31:31)","date_range_ta":"ஜூலை 2 – ஆகஸ்ட் 1, 2027","date_range_short":"ஜூலை 2 – ஆக 1","testament":"OT","total_chapters":109,"narrative":"எசேக்கியா மற்றும் யோசியா போன்ற நல்ல அரசர்களின் சீர்திருத்தங்களுக்குப் பிறகும், யூதா விக்கிரகாராதனையில் நிலைத்ததால் கி.மு. 586-இல் எருசலேம் ஆலயம் பாபிலோனியரால் அழிக்கப்படுகிறது. ஆனால் இந்த இருளிலும் ஏசாயா 53 (பாடுபடும் தாசன்) மற்றும் எரேமியா 31 (புதிய உடன்படிக்கை) ஆகிய மகத்தான நம்பிக்கை வெளிச்சங்கள் பிரகாசிக்கின்றன.","pastoral_focus":["ஏசாயா 40–66-இல் உள்ள நான்கு 'கர்த்தருடைய தாசன் பாடல்களை' (Servant Songs: 42, 49, 50, 52–53) புதிய ஏற்பாட்டு சுவிசேஷங்களோடு ஒப்பிடுங்கள்.","எரேமியாவின் 40 ஆண்டு கண்ணீர் ஊழியம், எதிர்ப்புகளின் மத்தியிலும் உண்மையாய் நிற்கும் போதகரின் மனப்பான்மையைக் கற்றுத்தருகிறது.","எரேமியா 31:31–34-இல் உள்ள 'புதிய உடன்படிக்கை' பழைய ஏற்பாட்டிலிருந்து புதிய ஏற்பாட்டிற்கான பாலமாகும்."],"days":[{"id":182,"iso":"2027-07-02","date_ta":"ஜூலை 2","wk_ta":"வெள்","reading":"ஏசாயா 40–43","ch":4},{"id":183,"iso":"2027-07-03","date_ta":"ஜூலை 3","wk_ta":"சனி","reading":"ஏசாயா 44–47","ch":4},{"id":184,"iso":"2027-07-04","date_ta":"ஜூலை 4","wk_ta":"ஞாயி","reading":"ஏசாயா 48–51","ch":4},{"id":185,"iso":"2027-07-05","date_ta":"ஜூலை 5","wk_ta":"திங்","reading":"ஏசாயா 52–55","ch":4},{"id":186,"iso":"2027-07-06","date_ta":"ஜூலை 6","wk_ta":"செவ்","reading":"ஏசாயா 56–59","ch":4},{"id":187,"iso":"2027-07-07","date_ta":"ஜூலை 7","wk_ta":"புத","reading":"ஏசாயா 60–63","ch":4},{"id":188,"iso":"2027-07-08","date_ta":"ஜூலை 8","wk_ta":"வியா","reading":"ஏசாயா 64–66, 2 இராஜாக்கள் 18","ch":4},{"id":189,"iso":"2027-07-09","date_ta":"ஜூலை 9","wk_ta":"வெள்","reading":"2 இராஜாக்கள் 19–22","ch":4},{"id":190,"iso":"2027-07-10","date_ta":"ஜூலை 10","wk_ta":"சனி","reading":"2 இராஜாக்கள் 23–25, 2 நாளாகமம் 29","ch":4},{"id":191,"iso":"2027-07-11","date_ta":"ஜூலை 11","wk_ta":"ஞாயி","reading":"2 நாளாகமம் 30–33","ch":4},{"id":192,"iso":"2027-07-12","date_ta":"ஜூலை 12","wk_ta":"திங்","reading":"2 நாளாகமம் 34–36, நாகூம் 1","ch":4},{"id":193,"iso":"2027-07-13","date_ta":"ஜூலை 13","wk_ta":"செவ்","reading":"நாகூம் 2–3, செப்பனியா 1–2","ch":4},{"id":194,"iso":"2027-07-14","date_ta":"ஜூலை 14","wk_ta":"புத","reading":"செப்பனியா 3, ஆபகூக் 1–3","ch":4},{"id":195,"iso":"2027-07-15","date_ta":"ஜூலை 15","wk_ta":"வியா","reading":"எரேமியா 1–4","ch":4},{"id":196,"iso":"2027-07-16","date_ta":"ஜூலை 16","wk_ta":"வெள்","reading":"எரேமியா 5–8","ch":4},{"id":197,"iso":"2027-07-17","date_ta":"ஜூலை 17","wk_ta":"சனி","reading":"எரேமியா 9–12","ch":4},{"id":198,"iso":"2027-07-18","date_ta":"ஜூலை 18","wk_ta":"ஞாயி","reading":"எரேமியா 13–15","ch":3},{"id":199,"iso":"2027-07-19","date_ta":"ஜூலை 19","wk_ta":"திங்","reading":"எரேமியா 16–18","ch":3},{"id":200,"iso":"2027-07-20","date_ta":"ஜூலை 20","wk_ta":"செவ்","reading":"எரேமியா 19–21","ch":3},{"id":201,"iso":"2027-07-21","date_ta":"ஜூலை 21","wk_ta":"புத","reading":"எரேமியா 22–24","ch":3},{"id":202,"iso":"2027-07-22","date_ta":"ஜூலை 22","wk_ta":"வியா","reading":"எரேமியா 25–27","ch":3},{"id":203,"iso":"2027-07-23","date_ta":"ஜூலை 23","wk_ta":"வெள்","reading":"எரேமியா 28–30","ch":3},{"id":204,"iso":"2027-07-24","date_ta":"ஜூலை 24","wk_ta":"சனி","reading":"எரேமியா 31–33","ch":3},{"id":205,"iso":"2027-07-25","date_ta":"ஜூலை 25","wk_ta":"ஞாயி","reading":"எரேமியா 34–36","ch":3},{"id":206,"iso":"2027-07-26","date_ta":"ஜூலை 26","wk_ta":"திங்","reading":"எரேமியா 37–39","ch":3},{"id":207,"iso":"2027-07-27","date_ta":"ஜூலை 27","wk_ta":"செவ்","reading":"எரேமியா 40–42","ch":3},{"id":208,"iso":"2027-07-28","date_ta":"ஜூலை 28","wk_ta":"புத","reading":"எரேமியா 43–45","ch":3},{"id":209,"iso":"2027-07-29","date_ta":"ஜூலை 29","wk_ta":"வியா","reading":"எரேமியா 46–48","ch":3},{"id":210,"iso":"2027-07-30","date_ta":"ஜூலை 30","wk_ta":"வெள்","reading":"எரேமியா 49–51","ch":3},{"id":211,"iso":"2027-07-31","date_ta":"ஜூலை 31","wk_ta":"சனி","reading":"எரேமியா 52, புலம்பல் 1–2","ch":3},{"id":212,"iso":"2027-08-01","date_ta":"ஆக 1","wk_ta":"ஞாயி","reading":"புலம்பல் 3–5","ch":3}]},{"num":8,"era_ta":"பாபிலோனிய சிறையிருப்பு & எருசலேம் மீள்குடியேற்றம்","era_short":"8. சிறையிருப்பு & மீட்பு","covenant":"70 ஆண்டுகளுக்குப் பின் திரும்புதல் & ஆலய மறுகட்டுமானம்","date_range_ta":"ஆகஸ்ட் 2 – செப்டம்பர் 1, 2027","date_range_short":"ஆக 2 – செப் 1","testament":"OT","total_chapters":113,"narrative":"பாபிலோனில் சிறைப்பட்டிருந்த ஜனங்களுக்கு எசேக்கியேல் தேவ மகிமையையும் புதிய இருதயத்தையும் (எசே 36–37) அறிவிக்கிறார்; தானியேல் புறஜாதி சாம்ராஜ்யங்களின் மத்தியில் தேவ ஆளுகையையும் மேசியாவின் காலக்கணிப்பையும் வெளிப்படுத்துகிறார். பின்னர் கோரேஸ் ராஜாவின் கட்டளையால் செருபாபேல், எஸ்றா, நெகேமியா தலைமையில் மூன்று கட்டங்களாகத் திரும்பி ஆலயத்தையும் மதிலையும் கட்டுகிறார்கள்.","pastoral_focus":["எஸ்றா 1–6 (முதல் திரும்புதல் + ஆகாய், சகரியா) → எஸ்தர் (பெர்சியாவில் யூதர் பாதுகாப்பு) → எஸ்றா 7–10 (ஆவிக்குரிய சீர்திருத்தம்) → நெகேமியா (மதில் கட்டுதல்) → மல்கியா என்ற சரியான வரலாற்று வரிசையைக் கவனியுங்கள்.","மல்கியா 4:5–6-க்குப் பிறகு சுமார் 400 ஆண்டுகள் தீர்க்கதரிசன அமைதி நிலவியது (இடைக்கால வரலாறு: பெர்சியா → கிரேக்க அலெக்சாண்டர் → மக்கபேயர் → ரோம சாம்ராஜ்யம்). இதுவே புதிய ஏற்பாட்டுப் பின்னணியைத் தயார் செய்தது."],"days":[{"id":213,"iso":"2027-08-02","date_ta":"ஆக 2","wk_ta":"திங்","reading":"எசேக்கியேல் 1–4","ch":4},{"id":214,"iso":"2027-08-03","date_ta":"ஆக 3","wk_ta":"செவ்","reading":"எசேக்கியேல் 5–8","ch":4},{"id":215,"iso":"2027-08-04","date_ta":"ஆக 4","wk_ta":"புத","reading":"எசேக்கியேல் 9–12","ch":4},{"id":216,"iso":"2027-08-05","date_ta":"ஆக 5","wk_ta":"வியா","reading":"எசேக்கியேல் 13–16","ch":4},{"id":217,"iso":"2027-08-06","date_ta":"ஆக 6","wk_ta":"வெள்","reading":"எசேக்கியேல் 17–20","ch":4},{"id":218,"iso":"2027-08-07","date_ta":"ஆக 7","wk_ta":"சனி","reading":"எசேக்கியேல் 21–24","ch":4},{"id":219,"iso":"2027-08-08","date_ta":"ஆக 8","wk_ta":"ஞாயி","reading":"எசேக்கியேல் 25–28","ch":4},{"id":220,"iso":"2027-08-09","date_ta":"ஆக 9","wk_ta":"திங்","reading":"எசேக்கியேல் 29–32","ch":4},{"id":221,"iso":"2027-08-10","date_ta":"ஆக 10","wk_ta":"செவ்","reading":"எசேக்கியேல் 33–36","ch":4},{"id":222,"iso":"2027-08-11","date_ta":"ஆக 11","wk_ta":"புத","reading":"எசேக்கியேல் 37–40","ch":4},{"id":223,"iso":"2027-08-12","date_ta":"ஆக 12","wk_ta":"வியா","reading":"எசேக்கியேல் 41–44","ch":4},{"id":224,"iso":"2027-08-13","date_ta":"ஆக 13","wk_ta":"வெள்","reading":"எசேக்கியேல் 45–48","ch":4},{"id":225,"iso":"2027-08-14","date_ta":"ஆக 14","wk_ta":"சனி","reading":"தானியேல் 1–4","ch":4},{"id":226,"iso":"2027-08-15","date_ta":"ஆக 15","wk_ta":"ஞாயி","reading":"தானியேல் 5–8","ch":4},{"id":227,"iso":"2027-08-16","date_ta":"ஆக 16","wk_ta":"திங்","reading":"தானியேல் 9–12","ch":4},{"id":228,"iso":"2027-08-17","date_ta":"ஆக 17","wk_ta":"செவ்","reading":"எஸ்றா 1–4","ch":4},{"id":229,"iso":"2027-08-18","date_ta":"ஆக 18","wk_ta":"புத","reading":"எஸ்றா 5–6, ஆகாய் 1–2","ch":4},{"id":230,"iso":"2027-08-19","date_ta":"ஆக 19","wk_ta":"வியா","reading":"சகரியா 1–4","ch":4},{"id":231,"iso":"2027-08-20","date_ta":"ஆக 20","wk_ta":"வெள்","reading":"சகரியா 5–8","ch":4},{"id":232,"iso":"2027-08-21","date_ta":"ஆக 21","wk_ta":"சனி","reading":"சகரியா 9–12","ch":4},{"id":233,"iso":"2027-08-22","date_ta":"ஆக 22","wk_ta":"ஞாயி","reading":"சகரியா 13–14, எஸ்தர் 1","ch":3},{"id":234,"iso":"2027-08-23","date_ta":"ஆக 23","wk_ta":"திங்","reading":"எஸ்தர் 2–4","ch":3},{"id":235,"iso":"2027-08-24","date_ta":"ஆக 24","wk_ta":"செவ்","reading":"எஸ்தர் 5–7","ch":3},{"id":236,"iso":"2027-08-25","date_ta":"ஆக 25","wk_ta":"புத","reading":"எஸ்தர் 8–10","ch":3},{"id":237,"iso":"2027-08-26","date_ta":"ஆக 26","wk_ta":"வியா","reading":"எஸ்றா 7–9","ch":3},{"id":238,"iso":"2027-08-27","date_ta":"ஆக 27","wk_ta":"வெள்","reading":"எஸ்றா 10, நெகேமியா 1–2","ch":3},{"id":239,"iso":"2027-08-28","date_ta":"ஆக 28","wk_ta":"சனி","reading":"நெகேமியா 3–5","ch":3},{"id":240,"iso":"2027-08-29","date_ta":"ஆக 29","wk_ta":"ஞாயி","reading":"நெகேமியா 6–8","ch":3},{"id":241,"iso":"2027-08-30","date_ta":"ஆக 30","wk_ta":"திங்","reading":"நெகேமியா 9–11","ch":3},{"id":242,"iso":"2027-08-31","date_ta":"ஆக 31","wk_ta":"செவ்","reading":"நெகேமியா 12–13, மல்கியா 1","ch":3},{"id":243,"iso":"2027-09-01","date_ta":"செப் 1","wk_ta":"புத","reading":"மல்கியா 2–4","ch":3}]},{"num":9,"era_ta":"மேசியாவின் வருகை, சுவிசேஷங்கள் & திருச்சபையின் பிறப்பு","era_short":"9. சுவிசேஷங்கள் & ஆதி சபை","covenant":"ஆபிரகாம்–தாவீது வம்ச நிறைவு: இயேசு கிறிஸ்து","date_range_ta":"செப்டம்பர் 2 – அக்டோபர் 1, 2027","date_range_short":"செப் 2 – அக் 1","testament":"NT","total_chapters":114,"narrative":"400 ஆண்டு அமைதியைத் தொடர்ந்து, 'காலம் நிறைவேறினபோது' தேவன் தம் குமாரனை அனுப்பினார். வரலாற்று ஒழுங்கோடு எழுதிய லூக்காவில் தொடங்கி, யூத வம்சாவளியைக் காட்டும் மத்தேயு, செயல்வீரர் மாற்கு, நித்திய வார்த்தையான யோவான் ஆகிய நான்கு கோணங்களிலும் கிறிஸ்துவைத் தரிசித்து, பெந்தெகொஸ்தே சபையின் வளர்ச்சியோடு (அப் 1–14) மிக முந்தைய நிருபங்களான யாக்கோபு, கலாத்தியரை இணைக்கிறோம்.","pastoral_focus":["மத்தேயு 1 (ஆபிரகாம் வழியே அரச வம்சம்) மற்றும் லூக்கா 3 (ஆதாம் வழியே மானிட வம்சம்) ஆகிய இரு வம்சாவளிகளும் பழைய ஏற்பாட்டின் 8 மாத வாசிப்பை இயேசுவில் ஒருங்கிணைப்பதைக் காணுங்கள்.","அப்போஸ்தலர் 1–14-ஐ வாசிக்கும்போது, எருசலேம் → யூதேயா → சமாரியா → அந்தியோகியா என நற்செய்தி விரிவடைந்த வரலாற்றுப் பாதையைக் குறித்துக் கொள்ளுங்கள்.","கலாத்தியர் நிருபத்தை அப்போஸ்தலர் 15-ஆம் அதிகார எருசலேம் ஆலோசனைச் சங்கத்தின் பின்னணியில் படிப்பது கிருபை–நியாயப்பிரமாண இறையியலைத் தெளிவாக்கும்."],"days":[{"id":244,"iso":"2027-09-02","date_ta":"செப் 2","wk_ta":"வியா","reading":"லூக்கா 1–4","ch":4},{"id":245,"iso":"2027-09-03","date_ta":"செப் 3","wk_ta":"வெள்","reading":"லூக்கா 5–8","ch":4},{"id":246,"iso":"2027-09-04","date_ta":"செப் 4","wk_ta":"சனி","reading":"லூக்கா 9–12","ch":4},{"id":247,"iso":"2027-09-05","date_ta":"செப் 5","wk_ta":"ஞாயி","reading":"லூக்கா 13–16","ch":4},{"id":248,"iso":"2027-09-06","date_ta":"செப் 6","wk_ta":"திங்","reading":"லூக்கா 17–20","ch":4},{"id":249,"iso":"2027-09-07","date_ta":"செப் 7","wk_ta":"செவ்","reading":"லூக்கா 21–24","ch":4},{"id":250,"iso":"2027-09-08","date_ta":"செப் 8","wk_ta":"புத","reading":"மத்தேயு 1–4","ch":4},{"id":251,"iso":"2027-09-09","date_ta":"செப் 9","wk_ta":"வியா","reading":"மத்தேயு 5–8","ch":4},{"id":252,"iso":"2027-09-10","date_ta":"செப் 10","wk_ta":"வெள்","reading":"மத்தேயு 9–12","ch":4},{"id":253,"iso":"2027-09-11","date_ta":"செப் 11","wk_ta":"சனி","reading":"மத்தேயு 13–16","ch":4},{"id":254,"iso":"2027-09-12","date_ta":"செப் 12","wk_ta":"ஞாயி","reading":"மத்தேயு 17–20","ch":4},{"id":255,"iso":"2027-09-13","date_ta":"செப் 13","wk_ta":"திங்","reading":"மத்தேயு 21–24","ch":4},{"id":256,"iso":"2027-09-14","date_ta":"செப் 14","wk_ta":"செவ்","reading":"மத்தேயு 25–28","ch":4},{"id":257,"iso":"2027-09-15","date_ta":"செப் 15","wk_ta":"புத","reading":"மாற்கு 1–4","ch":4},{"id":258,"iso":"2027-09-16","date_ta":"செப் 16","wk_ta":"வியா","reading":"மாற்கு 5–8","ch":4},{"id":259,"iso":"2027-09-17","date_ta":"செப் 17","wk_ta":"வெள்","reading":"மாற்கு 9–12","ch":4},{"id":260,"iso":"2027-09-18","date_ta":"செப் 18","wk_ta":"சனி","reading":"மாற்கு 13–16","ch":4},{"id":261,"iso":"2027-09-19","date_ta":"செப் 19","wk_ta":"ஞாயி","reading":"யோவான் 1–4","ch":4},{"id":262,"iso":"2027-09-20","date_ta":"செப் 20","wk_ta":"திங்","reading":"யோவான் 5–8","ch":4},{"id":263,"iso":"2027-09-21","date_ta":"செப் 21","wk_ta":"செவ்","reading":"யோவான் 9–12","ch":4},{"id":264,"iso":"2027-09-22","date_ta":"செப் 22","wk_ta":"புத","reading":"யோவான் 13–16","ch":4},{"id":265,"iso":"2027-09-23","date_ta":"செப் 23","wk_ta":"வியா","reading":"யோவான் 17–20","ch":4},{"id":266,"iso":"2027-09-24","date_ta":"செப் 24","wk_ta":"வெள்","reading":"யோவான் 21, அப்போஸ்தலர் 1–3","ch":4},{"id":267,"iso":"2027-09-25","date_ta":"செப் 25","wk_ta":"சனி","reading":"அப்போஸ்தலர் 4–7","ch":4},{"id":268,"iso":"2027-09-26","date_ta":"செப் 26","wk_ta":"ஞாயி","reading":"அப்போஸ்தலர் 8–10","ch":3},{"id":269,"iso":"2027-09-27","date_ta":"செப் 27","wk_ta":"திங்","reading":"அப்போஸ்தலர் 11–13","ch":3},{"id":270,"iso":"2027-09-28","date_ta":"செப் 28","wk_ta":"செவ்","reading":"அப்போஸ்தலர் 14, யாக்கோபு 1–2","ch":3},{"id":271,"iso":"2027-09-29","date_ta":"செப் 29","wk_ta":"புத","reading":"யாக்கோபு 3–5","ch":3},{"id":272,"iso":"2027-09-30","date_ta":"செப் 30","wk_ta":"வியா","reading":"கலாத்தியர் 1–3","ch":3},{"id":273,"iso":"2027-10-01","date_ta":"அக் 1","wk_ta":"வெள்","reading":"கலாத்தியர் 4–6","ch":3}]},{"num":10,"era_ta":"அப்போஸ்தலர் ஊழியம், நிருபங்கள் & நித்திய நிறைவு","era_short":"10. நிருபங்கள் & வெளிப்படுத்தல்","covenant":"திருச்சபையின் கட்டமைப்பு & புதிய வானம் புதிய பூமி","date_range_ta":"அக்டோபர் 2 – நவம்பர் 1, 2027","date_range_short":"அக் 2 – நவ 1","testament":"NT","total_chapters":146,"narrative":"இறுதி மாதத்தில் அப்போஸ்தலர் 15–28-இன் மிஷனரி பயணங்களோடு பவுலின் ஒவ்வொரு நிருபமும் அது எழுதப்பட்ட வரலாற்றுத் தருணத்திலேயே இணைக்கப்பட்டுள்ளது (2-ஆம் பயணம் → தெசலோனிக்கேயர்; 3-ஆம் பயணம் → கொரிந்தியர், ரோமர்; ரோம சிறை → சிறை நிருபங்கள்; இறுதி ஊழியம் → போதக நிருபங்கள்). இறுதியில் ஆதியாகமம் 1–2-இல் தொடங்கிய ஏதேன் தோட்டம் வெளிப்படுத்தின விசேஷம் 21–22-இல் புதிய எருசலேமாக நிறைவடைகிறது.","pastoral_focus":["1 & 2 தீமோத்தேயு மற்றும் தீத்து ஆகிய 'போதக நிருபங்கள்' (Pastoral Epistles) சபை நிர்வாகம், மூப்பர்–உதவிக்காரர் தகுதிகள் மற்றும் ஆரோக்கியமான உபதேசத்திற்கான நேரடி கையேடுகள்.","எபிரெயர் நிருபம் நீங்கள் 2-ஆம் மாதத்தில் வாசித்த லேவியராகமத்தின் முழு இறையியல் விளக்கமாகும்.","குறிப்பு: இம்மாதத்தில் அதிகார எண்ணிக்கை (146) சற்று அதிகமாகத் தோன்றினாலும், பிலேமோன், 2–3 யோவான், யூதா, தீத்து போன்ற பல சிறிய அதிகாரங்கள் உள்ளதால் தினசரி வாசிப்பு நேரம் சமமாகவே இருக்கும்."],"days":[{"id":274,"iso":"2027-10-02","date_ta":"அக் 2","wk_ta":"சனி","reading":"அப்போஸ்தலர் 15–18, 1 தெசலோனிக்கேயர் 1","ch":5},{"id":275,"iso":"2027-10-03","date_ta":"அக் 3","wk_ta":"ஞாயி","reading":"1 தெசலோனிக்கேயர் 2–5, 2 தெசலோனிக்கேயர் 1","ch":5},{"id":276,"iso":"2027-10-04","date_ta":"அக் 4","wk_ta":"திங்","reading":"2 தெசலோனிக்கேயர் 2–3, அப்போஸ்தலர் 19–20, 1 கொரிந்தியர் 1","ch":5},{"id":277,"iso":"2027-10-05","date_ta":"அக் 5","wk_ta":"செவ்","reading":"1 கொரிந்தியர் 2–6","ch":5},{"id":278,"iso":"2027-10-06","date_ta":"அக் 6","wk_ta":"புத","reading":"1 கொரிந்தியர் 7–11","ch":5},{"id":279,"iso":"2027-10-07","date_ta":"அக் 7","wk_ta":"வியா","reading":"1 கொரிந்தியர் 12–16","ch":5},{"id":280,"iso":"2027-10-08","date_ta":"அக் 8","wk_ta":"வெள்","reading":"2 கொரிந்தியர் 1–5","ch":5},{"id":281,"iso":"2027-10-09","date_ta":"அக் 9","wk_ta":"சனி","reading":"2 கொரிந்தியர் 6–10","ch":5},{"id":282,"iso":"2027-10-10","date_ta":"அக் 10","wk_ta":"ஞாயி","reading":"2 கொரிந்தியர் 11–13, ரோமர் 1–2","ch":5},{"id":283,"iso":"2027-10-11","date_ta":"அக் 11","wk_ta":"திங்","reading":"ரோமர் 3–7","ch":5},{"id":284,"iso":"2027-10-12","date_ta":"அக் 12","wk_ta":"செவ்","reading":"ரோமர் 8–12","ch":5},{"id":285,"iso":"2027-10-13","date_ta":"அக் 13","wk_ta":"புத","reading":"ரோமர் 13–16, அப்போஸ்தலர் 21","ch":5},{"id":286,"iso":"2027-10-14","date_ta":"அக் 14","wk_ta":"வியா","reading":"அப்போஸ்தலர் 22–26","ch":5},{"id":287,"iso":"2027-10-15","date_ta":"அக் 15","wk_ta":"வெள்","reading":"அப்போஸ்தலர் 27–28, எபேசியர் 1–3","ch":5},{"id":288,"iso":"2027-10-16","date_ta":"அக் 16","wk_ta":"சனி","reading":"எபேசியர் 4–6, பிலிப்பியர் 1–2","ch":5},{"id":289,"iso":"2027-10-17","date_ta":"அக் 17","wk_ta":"ஞாயி","reading":"பிலிப்பியர் 3–4, கொலோசெயர் 1–3","ch":5},{"id":290,"iso":"2027-10-18","date_ta":"அக் 18","wk_ta":"திங்","reading":"கொலோசெயர் 4, பிலேமோன், 1 தீமோத்தேயு 1–3","ch":5},{"id":291,"iso":"2027-10-19","date_ta":"அக் 19","wk_ta":"செவ்","reading":"1 தீமோத்தேயு 4–6, தீத்து 1–2","ch":5},{"id":292,"iso":"2027-10-20","date_ta":"அக் 20","wk_ta":"புத","reading":"தீத்து 3, 2 தீமோத்தேயு 1–4","ch":5},{"id":293,"iso":"2027-10-21","date_ta":"அக் 21","wk_ta":"வியா","reading":"எபிரெயர் 1–5","ch":5},{"id":294,"iso":"2027-10-22","date_ta":"அக் 22","wk_ta":"வெள்","reading":"எபிரெயர் 6–10","ch":5},{"id":295,"iso":"2027-10-23","date_ta":"அக் 23","wk_ta":"சனி","reading":"எபிரெயர் 11–13, 1 பேதுரு 1–2","ch":5},{"id":296,"iso":"2027-10-24","date_ta":"அக் 24","wk_ta":"ஞாயி","reading":"1 பேதுரு 3–5, 2 பேதுரு 1","ch":4},{"id":297,"iso":"2027-10-25","date_ta":"அக் 25","wk_ta":"திங்","reading":"2 பேதுரு 2–3, யூதா, 1 யோவான் 1","ch":4},{"id":298,"iso":"2027-10-26","date_ta":"அக் 26","wk_ta":"செவ்","reading":"1 யோவான் 2–5","ch":4},{"id":299,"iso":"2027-10-27","date_ta":"அக் 27","wk_ta":"புத","reading":"2 யோவான், 3 யோவான், வெளிப்படுத்தின விசேஷம் 1–2","ch":4},{"id":300,"iso":"2027-10-28","date_ta":"அக் 28","wk_ta":"வியா","reading":"வெளிப்படுத்தின விசேஷம் 3–6","ch":4},{"id":301,"iso":"2027-10-29","date_ta":"அக் 29","wk_ta":"வெள்","reading":"வெளிப்படுத்தின விசேஷம் 7–10","ch":4},{"id":302,"iso":"2027-10-30","date_ta":"அக் 30","wk_ta":"சனி","reading":"வெளிப்படுத்தின விசேஷம் 11–14","ch":4},{"id":303,"iso":"2027-10-31","date_ta":"அக் 31","wk_ta":"ஞாயி","reading":"வெளிப்படுத்தின விசேஷம் 15–18","ch":4},{"id":304,"iso":"2027-11-01","date_ta":"நவ 1","wk_ta":"திங்","reading":"வெளிப்படுத்தின விசேஷம் 19–22","ch":4}]}];
+const BOOKS = [{"id":"GEN","ta":"ஆதியாகமம்","en":"Genesis","file":"Genesis","ch":50,"t":"OT"},{"id":"EXO","ta":"யாத்திராகமம்","en":"Exodus","file":"Exodus","ch":40,"t":"OT"},{"id":"LEV","ta":"லேவியராகமம்","en":"Leviticus","file":"Leviticus","ch":27,"t":"OT"},{"id":"NUM","ta":"எண்ணாகமம்","en":"Numbers","file":"Numbers","ch":36,"t":"OT"},{"id":"DEU","ta":"உபாகமம்","en":"Deuteronomy","file":"Deuteronomy","ch":34,"t":"OT"},{"id":"JOS","ta":"யோசுவா","en":"Joshua","file":"Joshua","ch":24,"t":"OT"},{"id":"JDG","ta":"நியாயாதிபதிகள்","en":"Judges","file":"Judges","ch":21,"t":"OT"},{"id":"RUT","ta":"ரூத்","en":"Ruth","file":"Ruth","ch":4,"t":"OT"},{"id":"1SA","ta":"1 சாமுவேல்","en":"1 Samuel","file":"1 Samuel","ch":31,"t":"OT"},{"id":"2SA","ta":"2 சாமுவேல்","en":"2 Samuel","file":"2 Samuel","ch":24,"t":"OT"},{"id":"1KI","ta":"1 இராஜாக்கள்","en":"1 Kings","file":"1 Kings","ch":22,"t":"OT"},{"id":"2KI","ta":"2 இராஜாக்கள்","en":"2 Kings","file":"2 Kings","ch":25,"t":"OT"},{"id":"1CH","ta":"1 நாளாகமம்","en":"1 Chronicles","file":"1 Chronicles","ch":29,"t":"OT"},{"id":"2CH","ta":"2 நாளாகமம்","en":"2 Chronicles","file":"2 Chronicles","ch":36,"t":"OT"},{"id":"EZR","ta":"எஸ்றா","en":"Ezra","file":"Ezra","ch":10,"t":"OT"},{"id":"NEH","ta":"நெகேமியா","en":"Nehemiah","file":"Nehemiah","ch":13,"t":"OT"},{"id":"EST","ta":"எஸ்தர்","en":"Esther","file":"Esther","ch":10,"t":"OT"},{"id":"JOB","ta":"யோபு","en":"Job","file":"Job","ch":42,"t":"OT"},{"id":"PSA","ta":"சங்கீதம்","en":"Psalms","file":"Psalms","ch":150,"t":"OT"},{"id":"PRO","ta":"நீதிமொழிகள்","en":"Proverbs","file":"Proverbs","ch":31,"t":"OT"},{"id":"ECC","ta":"பிரசங்கி","en":"Ecclesiastes","file":"Ecclesiastes","ch":12,"t":"OT"},{"id":"SNG","ta":"உன்னதப்பாட்டு","en":"Song of Solomon","file":"Song of Songs","ch":8,"t":"OT"},{"id":"ISA","ta":"ஏசாயா","en":"Isaiah","file":"Isaiah","ch":66,"t":"OT"},{"id":"JER","ta":"எரேமியா","en":"Jeremiah","file":"Jeremiah","ch":52,"t":"OT"},{"id":"LAM","ta":"புலம்பல்","en":"Lamentations","file":"Lamentations","ch":5,"t":"OT"},{"id":"EZK","ta":"எசேக்கியேல்","en":"Ezekiel","file":"Ezekiel","ch":48,"t":"OT"},{"id":"DAN","ta":"தானியேல்","en":"Daniel","file":"Daniel","ch":12,"t":"OT"},{"id":"HOS","ta":"ஓசியா","en":"Hosea","file":"Hosea","ch":14,"t":"OT"},{"id":"JOL","ta":"யோவேல்","en":"Joel","file":"Joel","ch":3,"t":"OT"},{"id":"AMO","ta":"ஆமோஸ்","en":"Amos","file":"Amos","ch":9,"t":"OT"},{"id":"OBA","ta":"ஒபதியா","en":"Obadiah","file":"Obadiah","ch":1,"t":"OT"},{"id":"JON","ta":"யோனா","en":"Jonah","file":"Jonah","ch":4,"t":"OT"},{"id":"MIC","ta":"மீகா","en":"Micah","file":"Micah","ch":7,"t":"OT"},{"id":"NAM","ta":"நாகூம்","en":"Nahum","file":"Nahum","ch":3,"t":"OT"},{"id":"HAB","ta":"ஆபகூக்","en":"Habakkuk","file":"Habakkuk","ch":3,"t":"OT"},{"id":"ZEP","ta":"செப்பனியா","en":"Zephaniah","file":"Zephaniah","ch":3,"t":"OT"},{"id":"HAG","ta":"ஆகாய்","en":"Haggai","file":"Haggai","ch":2,"t":"OT"},{"id":"ZEC","ta":"சகரியா","en":"Zechariah","file":"Zechariah","ch":14,"t":"OT"},{"id":"MAL","ta":"மல்கியா","en":"Malachi","file":"Malachi","ch":4,"t":"OT"},{"id":"MAT","ta":"மத்தேயு","en":"Matthew","file":"Matthew","ch":28,"t":"NT"},{"id":"MRK","ta":"மாற்கு","en":"Mark","file":"Mark","ch":16,"t":"NT"},{"id":"LUK","ta":"லூக்கா","en":"Luke","file":"Luke","ch":24,"t":"NT"},{"id":"JHN","ta":"யோவான்","en":"John","file":"John","ch":21,"t":"NT"},{"id":"ACT","ta":"அப்போஸ்தலர்","en":"Acts","file":"Acts","ch":28,"t":"NT"},{"id":"ROM","ta":"ரோமர்","en":"Romans","file":"Romans","ch":16,"t":"NT"},{"id":"1CO","ta":"1 கொரிந்தியர்","en":"1 Corinthians","file":"1 Corinthians","ch":16,"t":"NT"},{"id":"2CO","ta":"2 கொரிந்தியர்","en":"2 Corinthians","file":"2 Corinthians","ch":13,"t":"NT"},{"id":"GAL","ta":"கலாத்தியர்","en":"Galatians","file":"Galatians","ch":6,"t":"NT"},{"id":"EPH","ta":"எபேசியர்","en":"Ephesians","file":"Ephesians","ch":6,"t":"NT"},{"id":"PHP","ta":"பிலிப்பியர்","en":"Philippians","file":"Philippians","ch":4,"t":"NT"},{"id":"COL","ta":"கொலோசெயர்","en":"Colossians","file":"Colossians","ch":4,"t":"NT"},{"id":"1TH","ta":"1 தெசலோனிக்கேயர்","en":"1 Thessalonians","file":"1 Thessalonians","ch":5,"t":"NT"},{"id":"2TH","ta":"2 தெசலோனிக்கேயர்","en":"2 Thessalonians","file":"2 Thessalonians","ch":3,"t":"NT"},{"id":"1TI","ta":"1 தீமோத்தேயு","en":"1 Timothy","file":"1 Timothy","ch":6,"t":"NT"},{"id":"2TI","ta":"2 தீமோத்தேயு","en":"2 Timothy","file":"2 Timothy","ch":4,"t":"NT"},{"id":"TIT","ta":"தீத்து","en":"Titus","file":"Titus","ch":3,"t":"NT"},{"id":"PHM","ta":"பிலேமோன்","en":"Philemon","file":"Philemon","ch":1,"t":"NT"},{"id":"HEB","ta":"எபிரெயர்","en":"Hebrews","file":"Hebrews","ch":13,"t":"NT"},{"id":"JAS","ta":"யாக்கோபு","en":"James","file":"James","ch":5,"t":"NT"},{"id":"1PE","ta":"1 பேதுரு","en":"1 Peter","file":"1 Peter","ch":5,"t":"NT"},{"id":"2PE","ta":"2 பேதுரு","en":"2 Peter","file":"2 Peter","ch":3,"t":"NT"},{"id":"1JN","ta":"1 யோவான்","en":"1 John","file":"1 John","ch":5,"t":"NT"},{"id":"2JN","ta":"2 யோவான்","en":"2 John","file":"2 John","ch":1,"t":"NT"},{"id":"3JN","ta":"3 யோவான்","en":"3 John","file":"3 John","ch":1,"t":"NT"},{"id":"JUD","ta":"யூதா","en":"Jude","file":"Jude","ch":1,"t":"NT"},{"id":"REV","ta":"வெளிப்படுத்தின விசேஷம்","en":"Revelation","file":"Revelation","ch":22,"t":"NT"}];
+const BOOK_MAP = Object.fromEntries(BOOKS.map(b => [b.id, b]));
+const MONTHS = [{"num":1,"era_ta":"சிருஷ்டிப்பு, முற்பிதாக்கள் & விடுதலை","covenant":"ஆதாம் → நோவா → ஆபிரகாம் (வாக்குத்தத்த வம்சம்)","date_range_ta":"ஜனவரி 2 – பிப்ரவரி 1, 2027","date_range_short":"ஜன 2 – பிப் 1","testament":"OT","total_chapters":112,"narrative":"வேதாகம வரலாறு சிருஷ்டிப்பிலும், மனிதனின் வீழ்ச்சியிலும், 'ஸ்திரீயின் வித்து' என்ற முதல் மீட்பு வாக்குத்தத்தத்திலும் (ஆதி 3:15) தொடங்குகிறது. பாபேல் சிதறலுக்குப் பிறகு, முற்பிதாக்கள் காலத்தில் வாழ்ந்த யோபுவின் பாடுகளையும் தேவநீதியையும் வாசித்து, ஆபிரகாம்–ஈசாக்கு–யாக்கோபு–யோசேப்பு வம்சாவளி வழியே இஸ்ரவேல் எகிப்திலிருந்து மீட்கப்படுவதை முதல் மாதம் இணைக்கிறது.","pastoral_focus":["ஆதியாகமம் 3:15 மற்றும் 12:1–3-இல் தொடங்கும் மேசியா வம்சாவளி இழையை (சேத் → சேம் → ஆபிரகாம் → யூதா) குறித்துக் கொள்ளுங்கள்.","யோபு புத்தகத்தை ஆபிரகாம் காலப் பின்னணியில் வாசிப்பதன் மூலம், நியாயப்பிரமாணம் வருவதற்கு முன்பே தேவபக்தியும் பாடுகளின் இறையியலும் எவ்வாறு விளங்கின என்பதை ஆழமாகப் புரிந்து கொள்ளலாம்.","யாத்திராகமம் 12 (பஸ்கா ஆட்டுக்குட்டி) மற்றும் 20 (பத்து கற்பனைகள்) ஆகியவற்றை புதிய ஏற்பாட்டு மீட்பின் நிழலாக ஒப்பிட்டுக் குறிப்பெடுங்கள்."],"days":[{"id":1,"iso":"2027-01-02","date_ta":"ஜன 2","wk_ta":"சனி","reading":"ஆதியாகமம் 1–4","ch":4,"r":[["GEN",1,4]]},{"id":2,"iso":"2027-01-03","date_ta":"ஜன 3","wk_ta":"ஞாயி","reading":"ஆதியாகமம் 5–8","ch":4,"r":[["GEN",5,8]]},{"id":3,"iso":"2027-01-04","date_ta":"ஜன 4","wk_ta":"திங்","reading":"ஆதியாகமம் 9–11, யோபு 1","ch":4,"r":[["GEN",9,11],["JOB",1,1]]},{"id":4,"iso":"2027-01-05","date_ta":"ஜன 5","wk_ta":"செவ்","reading":"யோபு 2–5","ch":4,"r":[["JOB",2,5]]},{"id":5,"iso":"2027-01-06","date_ta":"ஜன 6","wk_ta":"புத","reading":"யோபு 6–9","ch":4,"r":[["JOB",6,9]]},{"id":6,"iso":"2027-01-07","date_ta":"ஜன 7","wk_ta":"வியா","reading":"யோபு 10–13","ch":4,"r":[["JOB",10,13]]},{"id":7,"iso":"2027-01-08","date_ta":"ஜன 8","wk_ta":"வெள்","reading":"யோபு 14–17","ch":4,"r":[["JOB",14,17]]},{"id":8,"iso":"2027-01-09","date_ta":"ஜன 9","wk_ta":"சனி","reading":"யோபு 18–21","ch":4,"r":[["JOB",18,21]]},{"id":9,"iso":"2027-01-10","date_ta":"ஜன 10","wk_ta":"ஞாயி","reading":"யோபு 22–25","ch":4,"r":[["JOB",22,25]]},{"id":10,"iso":"2027-01-11","date_ta":"ஜன 11","wk_ta":"திங்","reading":"யோபு 26–29","ch":4,"r":[["JOB",26,29]]},{"id":11,"iso":"2027-01-12","date_ta":"ஜன 12","wk_ta":"செவ்","reading":"யோபு 30–33","ch":4,"r":[["JOB",30,33]]},{"id":12,"iso":"2027-01-13","date_ta":"ஜன 13","wk_ta":"புத","reading":"யோபு 34–37","ch":4,"r":[["JOB",34,37]]},{"id":13,"iso":"2027-01-14","date_ta":"ஜன 14","wk_ta":"வியா","reading":"யோபு 38–41","ch":4,"r":[["JOB",38,41]]},{"id":14,"iso":"2027-01-15","date_ta":"ஜன 15","wk_ta":"வெள்","reading":"யோபு 42, ஆதியாகமம் 12–14","ch":4,"r":[["JOB",42,42],["GEN",12,14]]},{"id":15,"iso":"2027-01-16","date_ta":"ஜன 16","wk_ta":"சனி","reading":"ஆதியாகமம் 15–18","ch":4,"r":[["GEN",15,18]]},{"id":16,"iso":"2027-01-17","date_ta":"ஜன 17","wk_ta":"ஞாயி","reading":"ஆதியாகமம் 19–22","ch":4,"r":[["GEN",19,22]]},{"id":17,"iso":"2027-01-18","date_ta":"ஜன 18","wk_ta":"திங்","reading":"ஆதியாகமம் 23–26","ch":4,"r":[["GEN",23,26]]},{"id":18,"iso":"2027-01-19","date_ta":"ஜன 19","wk_ta":"செவ்","reading":"ஆதியாகமம் 27–30","ch":4,"r":[["GEN",27,30]]},{"id":19,"iso":"2027-01-20","date_ta":"ஜன 20","wk_ta":"புத","reading":"ஆதியாகமம் 31–34","ch":4,"r":[["GEN",31,34]]},{"id":20,"iso":"2027-01-21","date_ta":"ஜன 21","wk_ta":"வியா","reading":"ஆதியாகமம் 35–37","ch":3,"r":[["GEN",35,37]]},{"id":21,"iso":"2027-01-22","date_ta":"ஜன 22","wk_ta":"வெள்","reading":"ஆதியாகமம் 38–40","ch":3,"r":[["GEN",38,40]]},{"id":22,"iso":"2027-01-23","date_ta":"ஜன 23","wk_ta":"சனி","reading":"ஆதியாகமம் 41–43","ch":3,"r":[["GEN",41,43]]},{"id":23,"iso":"2027-01-24","date_ta":"ஜன 24","wk_ta":"ஞாயி","reading":"ஆதியாகமம் 44–46","ch":3,"r":[["GEN",44,46]]},{"id":24,"iso":"2027-01-25","date_ta":"ஜன 25","wk_ta":"திங்","reading":"ஆதியாகமம் 47–49","ch":3,"r":[["GEN",47,49]]},{"id":25,"iso":"2027-01-26","date_ta":"ஜன 26","wk_ta":"செவ்","reading":"ஆதியாகமம் 50, யாத்திராகமம் 1–2","ch":3,"r":[["GEN",50,50],["EXO",1,2]]},{"id":26,"iso":"2027-01-27","date_ta":"ஜன 27","wk_ta":"புத","reading":"யாத்திராகமம் 3–5","ch":3,"r":[["EXO",3,5]]},{"id":27,"iso":"2027-01-28","date_ta":"ஜன 28","wk_ta":"வியா","reading":"யாத்திராகமம் 6–8","ch":3,"r":[["EXO",6,8]]},{"id":28,"iso":"2027-01-29","date_ta":"ஜன 29","wk_ta":"வெள்","reading":"யாத்திராகமம் 9–11","ch":3,"r":[["EXO",9,11]]},{"id":29,"iso":"2027-01-30","date_ta":"ஜன 30","wk_ta":"சனி","reading":"யாத்திராகமம் 12–14","ch":3,"r":[["EXO",12,14]]},{"id":30,"iso":"2027-01-31","date_ta":"ஜன 31","wk_ta":"ஞாயி","reading":"யாத்திராகமம் 15–17","ch":3,"r":[["EXO",15,17]]},{"id":31,"iso":"2027-02-01","date_ta":"பிப் 1","wk_ta":"திங்","reading":"யாத்திராகமம் 18–20","ch":3,"r":[["EXO",18,20]]}]},{"num":2,"era_ta":"சீனாய் உடன்படிக்கை & வனாந்திரப் பயணம்","covenant":"மோசேயின் உடன்படிக்கை & ஆசாரியத்துவம்","date_range_ta":"பிப்ரவரி 2 – மார்ச் 1, 2027","date_range_short":"பிப் 2 – மார் 1","testament":"OT","total_chapters":118,"narrative":"எகிப்திலிருந்து விடுவிக்கப்பட்ட இஸ்ரவேல் ஜனத்தை தேவன் சீனாய் மலையில் தமது பரிசுத்த ஜாதியாக உருவாக்குகிறார். ஆசரிப்புக் கூடாரம், பலிகளின் முறைமை, வனாந்திரத்தின் நாற்பது ஆண்டு சோதனைகள், மோசேயின் ஜெபம் (சங்கீதம் 90), மற்றும் கானான் எல்லையில் உடன்படிக்கை புதுப்பிக்கப்படுதல் ஆகியவை இம்மாதத்தில் தொடர்ச்சியாக வருகின்றன.","pastoral_focus":["லேவியராகமத்தின் ஐந்து பலிகள் மற்றும் பாவநிவாரண நாள் (அதி 16) எவ்வாறு எபிரெயர் நிருபத்தில் கிறிஸ்துவின் ஒரே பலிக்கு முன்னடையாளமாகின்றன என்பதைப் பட்டியலிடுங்கள்.","எண்ணாகமத்தில் அவிசுவாசத்தின் விளைவுகளையும், கர்த்தருடைய உண்மைத்தன்மையையும் போதகப் பிரசங்கப் பாடங்களாகத் தொகுத்தெடுங்கள்.","உபாகமம் முழுவதையும் 'கீழ்ப்படிதலின் ஆசீர்வாதம் – மீறுதலின் சாபம்' என்ற உடன்படிக்கை சட்டகத்தில் வாசியுங்கள்; பின்வரும் தீர்க்கதரிசிகள் அனைவரும் உபாகமத்தை அடிப்படையாகக் கொண்டே பேசினர்."],"days":[{"id":32,"iso":"2027-02-02","date_ta":"பிப் 2","wk_ta":"செவ்","reading":"யாத்திராகமம் 21–25","ch":5,"r":[["EXO",21,25]]},{"id":33,"iso":"2027-02-03","date_ta":"பிப் 3","wk_ta":"புத","reading":"யாத்திராகமம் 26–30","ch":5,"r":[["EXO",26,30]]},{"id":34,"iso":"2027-02-04","date_ta":"பிப் 4","wk_ta":"வியா","reading":"யாத்திராகமம் 31–35","ch":5,"r":[["EXO",31,35]]},{"id":35,"iso":"2027-02-05","date_ta":"பிப் 5","wk_ta":"வெள்","reading":"யாத்திராகமம் 36–40","ch":5,"r":[["EXO",36,40]]},{"id":36,"iso":"2027-02-06","date_ta":"பிப் 6","wk_ta":"சனி","reading":"லேவியராகமம் 1–5","ch":5,"r":[["LEV",1,5]]},{"id":37,"iso":"2027-02-07","date_ta":"பிப் 7","wk_ta":"ஞாயி","reading":"லேவியராகமம் 6–10","ch":5,"r":[["LEV",6,10]]},{"id":38,"iso":"2027-02-08","date_ta":"பிப் 8","wk_ta":"திங்","reading":"லேவியராகமம் 11–14","ch":4,"r":[["LEV",11,14]]},{"id":39,"iso":"2027-02-09","date_ta":"பிப் 9","wk_ta":"செவ்","reading":"லேவியராகமம் 15–18","ch":4,"r":[["LEV",15,18]]},{"id":40,"iso":"2027-02-10","date_ta":"பிப் 10","wk_ta":"புத","reading":"லேவியராகமம் 19–22","ch":4,"r":[["LEV",19,22]]},{"id":41,"iso":"2027-02-11","date_ta":"பிப் 11","wk_ta":"வியா","reading":"லேவியராகமம் 23–26","ch":4,"r":[["LEV",23,26]]},{"id":42,"iso":"2027-02-12","date_ta":"பிப் 12","wk_ta":"வெள்","reading":"லேவியராகமம் 27, எண்ணாகமம் 1–3","ch":4,"r":[["LEV",27,27],["NUM",1,3]]},{"id":43,"iso":"2027-02-13","date_ta":"பிப் 13","wk_ta":"சனி","reading":"எண்ணாகமம் 4–7","ch":4,"r":[["NUM",4,7]]},{"id":44,"iso":"2027-02-14","date_ta":"பிப் 14","wk_ta":"ஞாயி","reading":"எண்ணாகமம் 8–11","ch":4,"r":[["NUM",8,11]]},{"id":45,"iso":"2027-02-15","date_ta":"பிப் 15","wk_ta":"திங்","reading":"எண்ணாகமம் 12–15","ch":4,"r":[["NUM",12,15]]},{"id":46,"iso":"2027-02-16","date_ta":"பிப் 16","wk_ta":"செவ்","reading":"எண்ணாகமம் 16–19","ch":4,"r":[["NUM",16,19]]},{"id":47,"iso":"2027-02-17","date_ta":"பிப் 17","wk_ta":"புத","reading":"எண்ணாகமம் 20–23","ch":4,"r":[["NUM",20,23]]},{"id":48,"iso":"2027-02-18","date_ta":"பிப் 18","wk_ta":"வியா","reading":"எண்ணாகமம் 24–27","ch":4,"r":[["NUM",24,27]]},{"id":49,"iso":"2027-02-19","date_ta":"பிப் 19","wk_ta":"வெள்","reading":"எண்ணாகமம் 28–31","ch":4,"r":[["NUM",28,31]]},{"id":50,"iso":"2027-02-20","date_ta":"பிப் 20","wk_ta":"சனி","reading":"எண்ணாகமம் 32–35","ch":4,"r":[["NUM",32,35]]},{"id":51,"iso":"2027-02-21","date_ta":"பிப் 21","wk_ta":"ஞாயி","reading":"எண்ணாகமம் 36, சங்கீதம் 90, உபாகமம் 1–2","ch":4,"r":[["NUM",36,36],["PSA",90,90],["DEU",1,2]]},{"id":52,"iso":"2027-02-22","date_ta":"பிப் 22","wk_ta":"திங்","reading":"உபாகமம் 3–6","ch":4,"r":[["DEU",3,6]]},{"id":53,"iso":"2027-02-23","date_ta":"பிப் 23","wk_ta":"செவ்","reading":"உபாகமம் 7–10","ch":4,"r":[["DEU",7,10]]},{"id":54,"iso":"2027-02-24","date_ta":"பிப் 24","wk_ta":"புத","reading":"உபாகமம் 11–14","ch":4,"r":[["DEU",11,14]]},{"id":55,"iso":"2027-02-25","date_ta":"பிப் 25","wk_ta":"வியா","reading":"உபாகமம் 15–18","ch":4,"r":[["DEU",15,18]]},{"id":56,"iso":"2027-02-26","date_ta":"பிப் 26","wk_ta":"வெள்","reading":"உபாகமம் 19–22","ch":4,"r":[["DEU",19,22]]},{"id":57,"iso":"2027-02-27","date_ta":"பிப் 27","wk_ta":"சனி","reading":"உபாகமம் 23–26","ch":4,"r":[["DEU",23,26]]},{"id":58,"iso":"2027-02-28","date_ta":"பிப் 28","wk_ta":"ஞாயி","reading":"உபாகமம் 27–30","ch":4,"r":[["DEU",27,30]]},{"id":59,"iso":"2027-03-01","date_ta":"மார் 1","wk_ta":"திங்","reading":"உபாகமம் 31–34","ch":4,"r":[["DEU",31,34]]}]},{"num":3,"era_ta":"கானான் சுதந்தரிப்பு, நியாயாதிபதிகள் & ராஜ்ய உதயம்","covenant":"யூதா கோத்திரம் → போவாஸ் → ஈசாய் → தாவீது","date_range_ta":"மார்ச் 2 – ஏப்ரல் 1, 2027","date_range_short":"மார் 2 – ஏப் 1","testament":"OT","total_chapters":114,"narrative":"வாக்குத்தத்த தேசத்தைச் சுதந்தரித்த பிறகு, 'இஸ்ரவேலில் ராஜா இல்லாத' இருண்ட நியாயாதிபதிகள் காலத்திலும் தேவன் ரூத் வழியே தாவீதின் வம்சாவளியைப் பாதுகாக்கிறார். சாமுவேல் தீர்க்கதரிசியின் ஊழியம், சவுலின் வீழ்ச்சி, 1 நாளாகமத்தின் ஆதாம் முதல் தாவீது வரையிலான வம்சாவளிப் பட்டியல் மற்றும் தாவீதின் ஆட்சி இம்மாதத்தில் தெளிவாக இணைகின்றன.","pastoral_focus":["நியாயாதிபதிகள் புத்தகத்தில் காணப்படும் 'பாவம் → அடிமைத்தனம் → கூக்குரல் → இரட்சிப்பு' என்ற சுழற்சியை சபை வரலாற்றுடன் ஒப்பிட்டுப் பாருங்கள்.","ரூத் புத்தகத்தை இனம்கடந்த கிருபைக்கும், 'சுதந்தரவாளி மீட்பர்' (Kinsman-Redeemer) என்ற கிறிஸ்துவின் பண்புக்கும் மாதிரியாகப் படியுங்கள்.","2 சாமுவேல் 7-இல் கொடுக்கப்படும் தாவீதின் நித்திய ராஜ்ய உடன்படிக்கை (Davidic Covenant) வேதாகமத்தின் மையத் தூண்களில் ஒன்றாகும்."],"days":[{"id":60,"iso":"2027-03-02","date_ta":"மார் 2","wk_ta":"செவ்","reading":"யோசுவா 1–4","ch":4,"r":[["JOS",1,4]]},{"id":61,"iso":"2027-03-03","date_ta":"மார் 3","wk_ta":"புத","reading":"யோசுவா 5–8","ch":4,"r":[["JOS",5,8]]},{"id":62,"iso":"2027-03-04","date_ta":"மார் 4","wk_ta":"வியா","reading":"யோசுவா 9–12","ch":4,"r":[["JOS",9,12]]},{"id":63,"iso":"2027-03-05","date_ta":"மார் 5","wk_ta":"வெள்","reading":"யோசுவா 13–16","ch":4,"r":[["JOS",13,16]]},{"id":64,"iso":"2027-03-06","date_ta":"மார் 6","wk_ta":"சனி","reading":"யோசுவா 17–20","ch":4,"r":[["JOS",17,20]]},{"id":65,"iso":"2027-03-07","date_ta":"மார் 7","wk_ta":"ஞாயி","reading":"யோசுவா 21–24","ch":4,"r":[["JOS",21,24]]},{"id":66,"iso":"2027-03-08","date_ta":"மார் 8","wk_ta":"திங்","reading":"நியாயாதிபதிகள் 1–4","ch":4,"r":[["JDG",1,4]]},{"id":67,"iso":"2027-03-09","date_ta":"மார் 9","wk_ta":"செவ்","reading":"நியாயாதிபதிகள் 5–8","ch":4,"r":[["JDG",5,8]]},{"id":68,"iso":"2027-03-10","date_ta":"மார் 10","wk_ta":"புத","reading":"நியாயாதிபதிகள் 9–12","ch":4,"r":[["JDG",9,12]]},{"id":69,"iso":"2027-03-11","date_ta":"மார் 11","wk_ta":"வியா","reading":"நியாயாதிபதிகள் 13–16","ch":4,"r":[["JDG",13,16]]},{"id":70,"iso":"2027-03-12","date_ta":"மார் 12","wk_ta":"வெள்","reading":"நியாயாதிபதிகள் 17–20","ch":4,"r":[["JDG",17,20]]},{"id":71,"iso":"2027-03-13","date_ta":"மார் 13","wk_ta":"சனி","reading":"நியாயாதிபதிகள் 21, ரூத் 1–3","ch":4,"r":[["JDG",21,21],["RUT",1,3]]},{"id":72,"iso":"2027-03-14","date_ta":"மார் 14","wk_ta":"ஞாயி","reading":"ரூத் 4, 1 சாமுவேல் 1–3","ch":4,"r":[["RUT",4,4],["1SA",1,3]]},{"id":73,"iso":"2027-03-15","date_ta":"மார் 15","wk_ta":"திங்","reading":"1 சாமுவேல் 4–7","ch":4,"r":[["1SA",4,7]]},{"id":74,"iso":"2027-03-16","date_ta":"மார் 16","wk_ta":"செவ்","reading":"1 சாமுவேல் 8–11","ch":4,"r":[["1SA",8,11]]},{"id":75,"iso":"2027-03-17","date_ta":"மார் 17","wk_ta":"புத","reading":"1 சாமுவேல் 12–15","ch":4,"r":[["1SA",12,15]]},{"id":76,"iso":"2027-03-18","date_ta":"மார் 18","wk_ta":"வியா","reading":"1 சாமுவேல் 16–19","ch":4,"r":[["1SA",16,19]]},{"id":77,"iso":"2027-03-19","date_ta":"மார் 19","wk_ta":"வெள்","reading":"1 சாமுவேல் 20–23","ch":4,"r":[["1SA",20,23]]},{"id":78,"iso":"2027-03-20","date_ta":"மார் 20","wk_ta":"சனி","reading":"1 சாமுவேல் 24–27","ch":4,"r":[["1SA",24,27]]},{"id":79,"iso":"2027-03-21","date_ta":"மார் 21","wk_ta":"ஞாயி","reading":"1 சாமுவேல் 28–31","ch":4,"r":[["1SA",28,31]]},{"id":80,"iso":"2027-03-22","date_ta":"மார் 22","wk_ta":"திங்","reading":"1 நாளாகமம் 1–4","ch":4,"r":[["1CH",1,4]]},{"id":81,"iso":"2027-03-23","date_ta":"மார் 23","wk_ta":"செவ்","reading":"1 நாளாகமம் 5–7","ch":3,"r":[["1CH",5,7]]},{"id":82,"iso":"2027-03-24","date_ta":"மார் 24","wk_ta":"புத","reading":"1 நாளாகமம் 8–10","ch":3,"r":[["1CH",8,10]]},{"id":83,"iso":"2027-03-25","date_ta":"மார் 25","wk_ta":"வியா","reading":"2 சாமுவேல் 1–3","ch":3,"r":[["2SA",1,3]]},{"id":84,"iso":"2027-03-26","date_ta":"மார் 26","wk_ta":"வெள்","reading":"2 சாமுவேல் 4–6","ch":3,"r":[["2SA",4,6]]},{"id":85,"iso":"2027-03-27","date_ta":"மார் 27","wk_ta":"சனி","reading":"2 சாமுவேல் 7–9","ch":3,"r":[["2SA",7,9]]},{"id":86,"iso":"2027-03-28","date_ta":"மார் 28","wk_ta":"ஞாயி","reading":"2 சாமுவேல் 10–12","ch":3,"r":[["2SA",10,12]]},{"id":87,"iso":"2027-03-29","date_ta":"மார் 29","wk_ta":"திங்","reading":"2 சாமுவேல் 13–15","ch":3,"r":[["2SA",13,15]]},{"id":88,"iso":"2027-03-30","date_ta":"மார் 30","wk_ta":"செவ்","reading":"2 சாமுவேல் 16–18","ch":3,"r":[["2SA",16,18]]},{"id":89,"iso":"2027-03-31","date_ta":"மார் 31","wk_ta":"புத","reading":"2 சாமுவேல் 19–21","ch":3,"r":[["2SA",19,21]]},{"id":90,"iso":"2027-04-01","date_ta":"ஏப் 1","wk_ta":"வியா","reading":"2 சாமுவேல் 22–24","ch":3,"r":[["2SA",22,24]]}]},{"num":4,"era_ta":"தாவீதின் ஆலய ஆயத்தம் & ஆராதனை சங்கீதங்கள்","covenant":"சீயோன் ஆராதனை & மேசியா தீர்க்கதரிசன சங்கீதங்கள்","date_range_ta":"ஏப்ரல் 2 – மே 1, 2027","date_range_short":"ஏப் 2 – மே 1","testament":"OT","total_chapters":124,"narrative":"தாவீது எருசலேமிற்கு உடன்படிக்கைப் பெட்டியைக் கொண்டு வந்து ஆலய ஆராதனையை ஒழுங்குபடுத்திய வரலாற்றுப் பின்னணியோடு (1 நாளாகமம் 11–29) சங்கீதங்களை இணைத்து வாசிக்கும்போது, ஒவ்வொரு சங்கீதமும் வெறும் பாடலாக அல்லாமல் உயிரோட்டமான வரலாற்று ஜெபமாகப் புரியும்.","pastoral_focus":["மேசியா சங்கீதங்களை (சங் 2, 16, 22, 45, 72, 89) தனியாக அடையாளப்படுத்தி, புதிய ஏற்பாட்டில் அவை எவ்வாறு மேற்கோள் காட்டப்பட்டுள்ளன என்பதைக் குறித்துக் கொள்ளுங்கள்.","புலம்பல் சங்கீதங்கள், நன்றி சங்கீதங்கள், ராஜரீக சங்கீதங்கள் எனப் பிரித்துப் படிப்பது போதகரின் ஆலோசனை (Pastoral Counseling) மற்றும் ஆராதனை வழிநடத்துதலுக்குப் பெரிதும் உதவும்."],"days":[{"id":91,"iso":"2027-04-02","date_ta":"ஏப் 2","wk_ta":"வெள்","reading":"1 நாளாகமம் 11–15","ch":5,"r":[["1CH",11,15]]},{"id":92,"iso":"2027-04-03","date_ta":"ஏப் 3","wk_ta":"சனி","reading":"1 நாளாகமம் 16–20","ch":5,"r":[["1CH",16,20]]},{"id":93,"iso":"2027-04-04","date_ta":"ஏப் 4","wk_ta":"ஞாயி","reading":"1 நாளாகமம் 21–25","ch":5,"r":[["1CH",21,25]]},{"id":94,"iso":"2027-04-05","date_ta":"ஏப் 5","wk_ta":"திங்","reading":"1 நாளாகமம் 26–29, சங்கீதம் 1","ch":5,"r":[["1CH",26,29],["PSA",1,1]]},{"id":95,"iso":"2027-04-06","date_ta":"ஏப் 6","wk_ta":"செவ்","reading":"சங்கீதம் 2–5","ch":4,"r":[["PSA",2,5]]},{"id":96,"iso":"2027-04-07","date_ta":"ஏப் 7","wk_ta":"புத","reading":"சங்கீதம் 6–9","ch":4,"r":[["PSA",6,9]]},{"id":97,"iso":"2027-04-08","date_ta":"ஏப் 8","wk_ta":"வியா","reading":"சங்கீதம் 10–13","ch":4,"r":[["PSA",10,13]]},{"id":98,"iso":"2027-04-09","date_ta":"ஏப் 9","wk_ta":"வெள்","reading":"சங்கீதம் 14–17","ch":4,"r":[["PSA",14,17]]},{"id":99,"iso":"2027-04-10","date_ta":"ஏப் 10","wk_ta":"சனி","reading":"சங்கீதம் 18–21","ch":4,"r":[["PSA",18,21]]},{"id":100,"iso":"2027-04-11","date_ta":"ஏப் 11","wk_ta":"ஞாயி","reading":"சங்கீதம் 22–25","ch":4,"r":[["PSA",22,25]]},{"id":101,"iso":"2027-04-12","date_ta":"ஏப் 12","wk_ta":"திங்","reading":"சங்கீதம் 26–29","ch":4,"r":[["PSA",26,29]]},{"id":102,"iso":"2027-04-13","date_ta":"ஏப் 13","wk_ta":"செவ்","reading":"சங்கீதம் 30–33","ch":4,"r":[["PSA",30,33]]},{"id":103,"iso":"2027-04-14","date_ta":"ஏப் 14","wk_ta":"புத","reading":"சங்கீதம் 34–37","ch":4,"r":[["PSA",34,37]]},{"id":104,"iso":"2027-04-15","date_ta":"ஏப் 15","wk_ta":"வியா","reading":"சங்கீதம் 38–41","ch":4,"r":[["PSA",38,41]]},{"id":105,"iso":"2027-04-16","date_ta":"ஏப் 16","wk_ta":"வெள்","reading":"சங்கீதம் 42–45","ch":4,"r":[["PSA",42,45]]},{"id":106,"iso":"2027-04-17","date_ta":"ஏப் 17","wk_ta":"சனி","reading":"சங்கீதம் 46–49","ch":4,"r":[["PSA",46,49]]},{"id":107,"iso":"2027-04-18","date_ta":"ஏப் 18","wk_ta":"ஞாயி","reading":"சங்கீதம் 50–53","ch":4,"r":[["PSA",50,53]]},{"id":108,"iso":"2027-04-19","date_ta":"ஏப் 19","wk_ta":"திங்","reading":"சங்கீதம் 54–57","ch":4,"r":[["PSA",54,57]]},{"id":109,"iso":"2027-04-20","date_ta":"ஏப் 20","wk_ta":"செவ்","reading":"சங்கீதம் 58–61","ch":4,"r":[["PSA",58,61]]},{"id":110,"iso":"2027-04-21","date_ta":"ஏப் 21","wk_ta":"புத","reading":"சங்கீதம் 62–65","ch":4,"r":[["PSA",62,65]]},{"id":111,"iso":"2027-04-22","date_ta":"ஏப் 22","wk_ta":"வியா","reading":"சங்கீதம் 66–69","ch":4,"r":[["PSA",66,69]]},{"id":112,"iso":"2027-04-23","date_ta":"ஏப் 23","wk_ta":"வெள்","reading":"சங்கீதம் 70–73","ch":4,"r":[["PSA",70,73]]},{"id":113,"iso":"2027-04-24","date_ta":"ஏப் 24","wk_ta":"சனி","reading":"சங்கீதம் 74–77","ch":4,"r":[["PSA",74,77]]},{"id":114,"iso":"2027-04-25","date_ta":"ஏப் 25","wk_ta":"ஞாயி","reading":"சங்கீதம் 78–81","ch":4,"r":[["PSA",78,81]]},{"id":115,"iso":"2027-04-26","date_ta":"ஏப் 26","wk_ta":"திங்","reading":"சங்கீதம் 82–85","ch":4,"r":[["PSA",82,85]]},{"id":116,"iso":"2027-04-27","date_ta":"ஏப் 27","wk_ta":"செவ்","reading":"சங்கீதம் 86–89","ch":4,"r":[["PSA",86,89]]},{"id":117,"iso":"2027-04-28","date_ta":"ஏப் 28","wk_ta":"புத","reading":"சங்கீதம் 91–94","ch":4,"r":[["PSA",91,94]]},{"id":118,"iso":"2027-04-29","date_ta":"ஏப் 29","wk_ta":"வியா","reading":"சங்கீதம் 95–98","ch":4,"r":[["PSA",95,98]]},{"id":119,"iso":"2027-04-30","date_ta":"ஏப் 30","wk_ta":"வெள்","reading":"சங்கீதம் 99–102","ch":4,"r":[["PSA",99,102]]},{"id":120,"iso":"2027-05-01","date_ta":"மே 1","wk_ta":"சனி","reading":"சங்கீதம் 103–106","ch":4,"r":[["PSA",103,106]]}]},{"num":5,"era_ta":"சாலொமோனின் ஐக்கிய ராஜ்யம் & ஞான இலக்கியங்கள்","covenant":"ஆலய பிரதிஷ்டை & தேவபயத்தின் ஞானம்","date_range_ta":"மே 2 – ஜூன் 1, 2027","date_range_short":"மே 2 – ஜூன் 1","testament":"OT","total_chapters":115,"narrative":"ஆரோகண சங்கீதங்கள் மற்றும் துதி சங்கீதங்களை (107–150) நிறைவு செய்து, சாலொமோன் ஆலயத்தைக் கட்டிய பொற்காலத்திற்குள் நுழைகிறோம். சாலொமோனின் வரலாற்றோடு நீதிமொழிகள், பிரசங்கி, உன்னதப்பாட்டு ஆகிய ஞானப் புத்தகங்களை உடனடியாகப் படிப்பது, ஞானம் என்றால் என்ன என்பதையும், ராஜாவின் இறுதிக்கால விழுகை தரும் எச்சரிக்கையையும் உணர்த்துகிறது.","pastoral_focus":["சங்கீதம் 119-க்கு ஒரு முழு நாள் ஒதுக்கப்பட்டுள்ளது; வேத வசனத்தின் எட்டு மறுபெயர்களை (வேதம், சாட்சி, கட்டளை, பிரமாணம்...) தியானியுங்கள்.","நீதிமொழிகள் நடைமுறை வாழ்வையும், பிரசங்கி உலக மாயையையும், உன்னதப்பாட்டு உடன்படிக்கை அன்பையும் எவ்வாறு சமநிலையில் போதிக்கின்றன என்பதை ஒப்பிடுங்கள்.","1 இராஜாக்கள் 11-இல் சாலொமோனின் இருதயம் விலகிய விதம், ஆவிக்குரிய தலைவர்களுக்கு முக்கியமான எச்சரிக்கை."],"days":[{"id":121,"iso":"2027-05-02","date_ta":"மே 2","wk_ta":"ஞாயி","reading":"சங்கீதம் 107–110","ch":4,"r":[["PSA",107,110]]},{"id":122,"iso":"2027-05-03","date_ta":"மே 3","wk_ta":"திங்","reading":"சங்கீதம் 111–114","ch":4,"r":[["PSA",111,114]]},{"id":123,"iso":"2027-05-04","date_ta":"மே 4","wk_ta":"செவ்","reading":"சங்கீதம் 115–118","ch":4,"r":[["PSA",115,118]]},{"id":124,"iso":"2027-05-05","date_ta":"மே 5","wk_ta":"புத","reading":"சங்கீதம் 119","ch":1,"r":[["PSA",119,119]]},{"id":125,"iso":"2027-05-06","date_ta":"மே 6","wk_ta":"வியா","reading":"சங்கீதம் 120–123","ch":4,"r":[["PSA",120,123]]},{"id":126,"iso":"2027-05-07","date_ta":"மே 7","wk_ta":"வெள்","reading":"சங்கீதம் 124–127","ch":4,"r":[["PSA",124,127]]},{"id":127,"iso":"2027-05-08","date_ta":"மே 8","wk_ta":"சனி","reading":"சங்கீதம் 128–131","ch":4,"r":[["PSA",128,131]]},{"id":128,"iso":"2027-05-09","date_ta":"மே 9","wk_ta":"ஞாயி","reading":"சங்கீதம் 132–135","ch":4,"r":[["PSA",132,135]]},{"id":129,"iso":"2027-05-10","date_ta":"மே 10","wk_ta":"திங்","reading":"சங்கீதம் 136–139","ch":4,"r":[["PSA",136,139]]},{"id":130,"iso":"2027-05-11","date_ta":"மே 11","wk_ta":"செவ்","reading":"சங்கீதம் 140–143","ch":4,"r":[["PSA",140,143]]},{"id":131,"iso":"2027-05-12","date_ta":"மே 12","wk_ta":"புத","reading":"சங்கீதம் 144–147","ch":4,"r":[["PSA",144,147]]},{"id":132,"iso":"2027-05-13","date_ta":"மே 13","wk_ta":"வியா","reading":"சங்கீதம் 148–150, 1 இராஜாக்கள் 1","ch":4,"r":[["PSA",148,150],["1KI",1,1]]},{"id":133,"iso":"2027-05-14","date_ta":"மே 14","wk_ta":"வெள்","reading":"1 இராஜாக்கள் 2–5","ch":4,"r":[["1KI",2,5]]},{"id":134,"iso":"2027-05-15","date_ta":"மே 15","wk_ta":"சனி","reading":"1 இராஜாக்கள் 6–9","ch":4,"r":[["1KI",6,9]]},{"id":135,"iso":"2027-05-16","date_ta":"மே 16","wk_ta":"ஞாயி","reading":"1 இராஜாக்கள் 10–11, 2 நாளாகமம் 1–2","ch":4,"r":[["1KI",10,11],["2CH",1,2]]},{"id":136,"iso":"2027-05-17","date_ta":"மே 17","wk_ta":"திங்","reading":"2 நாளாகமம் 3–6","ch":4,"r":[["2CH",3,6]]},{"id":137,"iso":"2027-05-18","date_ta":"மே 18","wk_ta":"செவ்","reading":"2 நாளாகமம் 7–9, நீதிமொழிகள் 1","ch":4,"r":[["2CH",7,9],["PRO",1,1]]},{"id":138,"iso":"2027-05-19","date_ta":"மே 19","wk_ta":"புத","reading":"நீதிமொழிகள் 2–5","ch":4,"r":[["PRO",2,5]]},{"id":139,"iso":"2027-05-20","date_ta":"மே 20","wk_ta":"வியா","reading":"நீதிமொழிகள் 6–9","ch":4,"r":[["PRO",6,9]]},{"id":140,"iso":"2027-05-21","date_ta":"மே 21","wk_ta":"வெள்","reading":"நீதிமொழிகள் 10–13","ch":4,"r":[["PRO",10,13]]},{"id":141,"iso":"2027-05-22","date_ta":"மே 22","wk_ta":"சனி","reading":"நீதிமொழிகள் 14–17","ch":4,"r":[["PRO",14,17]]},{"id":142,"iso":"2027-05-23","date_ta":"மே 23","wk_ta":"ஞாயி","reading":"நீதிமொழிகள் 18–21","ch":4,"r":[["PRO",18,21]]},{"id":143,"iso":"2027-05-24","date_ta":"மே 24","wk_ta":"திங்","reading":"நீதிமொழிகள் 22–25","ch":4,"r":[["PRO",22,25]]},{"id":144,"iso":"2027-05-25","date_ta":"மே 25","wk_ta":"செவ்","reading":"நீதிமொழிகள் 26–29","ch":4,"r":[["PRO",26,29]]},{"id":145,"iso":"2027-05-26","date_ta":"மே 26","wk_ta":"புத","reading":"நீதிமொழிகள் 30–31, பிரசங்கி 1–2","ch":4,"r":[["PRO",30,31],["ECC",1,2]]},{"id":146,"iso":"2027-05-27","date_ta":"மே 27","wk_ta":"வியா","reading":"பிரசங்கி 3–5","ch":3,"r":[["ECC",3,5]]},{"id":147,"iso":"2027-05-28","date_ta":"மே 28","wk_ta":"வெள்","reading":"பிரசங்கி 6–8","ch":3,"r":[["ECC",6,8]]},{"id":148,"iso":"2027-05-29","date_ta":"மே 29","wk_ta":"சனி","reading":"பிரசங்கி 9–11","ch":3,"r":[["ECC",9,11]]},{"id":149,"iso":"2027-05-30","date_ta":"மே 30","wk_ta":"ஞாயி","reading":"பிரசங்கி 12, உன்னதப்பாட்டு 1–2","ch":3,"r":[["ECC",12,12],["SNG",1,2]]},{"id":150,"iso":"2027-05-31","date_ta":"மே 31","wk_ta":"திங்","reading":"உன்னதப்பாட்டு 3–5","ch":3,"r":[["SNG",3,5]]},{"id":151,"iso":"2027-06-01","date_ta":"ஜூன் 1","wk_ta":"செவ்","reading":"உன்னதப்பாட்டு 6–8","ch":3,"r":[["SNG",6,8]]}]},{"num":6,"era_ta":"பிளவுபட்ட ராஜ்யம் & அசீரிய கால தீர்க்கதரிசிகள்","covenant":"வடக்கு இஸ்ரவேலின் வீழ்ச்சி & மீதியானோர் வாக்குத்தத்தம்","date_range_ta":"ஜூன் 2 – ஜூலை 1, 2027","date_range_short":"ஜூன் 2 – ஜூலை 1","testament":"OT","total_chapters":124,"narrative":"கி.மு. 931-இல் ராஜ்யம் வடக்கு (இஸ்ரவேல் – 10 கோத்திரம்) மற்றும் தெற்கு (யூதா – 2 கோத்திரம்) என இரண்டாகப் பிளவுபடுகிறது. எலியா–எலிசா ஊழியத்திற்குப் பிறகு, கி.மு. 722-இல் அசீரியா சமாரியாவை வீழ்த்துவதற்கு முன்பு தேவன் அனுப்பிய தீர்க்கதரிசிகளை (யோனா, ஆமோஸ், ஓசியா, மீகா, ஏசாயா) அந்தந்த அரசர்களின் காலத்தோடு இணைத்து வாசிக்கிறோம்.","pastoral_focus":["தீர்க்கதரிசிகள் வெறும் எதிர்காலம் சொல்பவர்கள் அல்ல; அவர்கள் 'உடன்படிக்கை வழக்குரைஞர்கள்' (Covenant Prosecutors) என்பதை ஆமோஸ் மற்றும் ஓசியா வழியே காணுங்கள்.","வடக்கு இஸ்ரவேல் கி.மு. 722-இல் வீழ்ந்தபோதும், யூதாவில் தாவீதின் விளக்கு (மேசியா வம்சம்) ஏன் அணைந்து போகவில்லை என்பதை மீகா 5:2 மற்றும் ஏசாயா 7, 9, 11-இல் ஆழமாகப் படியுங்கள்."],"days":[{"id":152,"iso":"2027-06-02","date_ta":"ஜூன் 2","wk_ta":"புத","reading":"1 இராஜாக்கள் 12–16","ch":5,"r":[["1KI",12,16]]},{"id":153,"iso":"2027-06-03","date_ta":"ஜூன் 3","wk_ta":"வியா","reading":"1 இராஜாக்கள் 17–21","ch":5,"r":[["1KI",17,21]]},{"id":154,"iso":"2027-06-04","date_ta":"ஜூன் 4","wk_ta":"வெள்","reading":"1 இராஜாக்கள் 22, 2 நாளாகமம் 10–13","ch":5,"r":[["1KI",22,22],["2CH",10,13]]},{"id":155,"iso":"2027-06-05","date_ta":"ஜூன் 5","wk_ta":"சனி","reading":"2 நாளாகமம் 14–18","ch":5,"r":[["2CH",14,18]]},{"id":156,"iso":"2027-06-06","date_ta":"ஜூன் 6","wk_ta":"ஞாயி","reading":"2 நாளாகமம் 19–22","ch":4,"r":[["2CH",19,22]]},{"id":157,"iso":"2027-06-07","date_ta":"ஜூன் 7","wk_ta":"திங்","reading":"2 நாளாகமம் 23–26","ch":4,"r":[["2CH",23,26]]},{"id":158,"iso":"2027-06-08","date_ta":"ஜூன் 8","wk_ta":"செவ்","reading":"2 நாளாகமம் 27–28, ஒபதியா, யோவேல் 1","ch":4,"r":[["2CH",27,28],["OBA",1,1],["JOL",1,1]]},{"id":159,"iso":"2027-06-09","date_ta":"ஜூன் 9","wk_ta":"புத","reading":"யோவேல் 2–3, யோனா 1–2","ch":4,"r":[["JOL",2,3],["JON",1,2]]},{"id":160,"iso":"2027-06-10","date_ta":"ஜூன் 10","wk_ta":"வியா","reading":"யோனா 3–4, ஆமோஸ் 1–2","ch":4,"r":[["JON",3,4],["AMO",1,2]]},{"id":161,"iso":"2027-06-11","date_ta":"ஜூன் 11","wk_ta":"வெள்","reading":"ஆமோஸ் 3–6","ch":4,"r":[["AMO",3,6]]},{"id":162,"iso":"2027-06-12","date_ta":"ஜூன் 12","wk_ta":"சனி","reading":"ஆமோஸ் 7–9, ஓசியா 1","ch":4,"r":[["AMO",7,9],["HOS",1,1]]},{"id":163,"iso":"2027-06-13","date_ta":"ஜூன் 13","wk_ta":"ஞாயி","reading":"ஓசியா 2–5","ch":4,"r":[["HOS",2,5]]},{"id":164,"iso":"2027-06-14","date_ta":"ஜூன் 14","wk_ta":"திங்","reading":"ஓசியா 6–9","ch":4,"r":[["HOS",6,9]]},{"id":165,"iso":"2027-06-15","date_ta":"ஜூன் 15","wk_ta":"செவ்","reading":"ஓசியா 10–13","ch":4,"r":[["HOS",10,13]]},{"id":166,"iso":"2027-06-16","date_ta":"ஜூன் 16","wk_ta":"புத","reading":"ஓசியா 14, 2 இராஜாக்கள் 1–3","ch":4,"r":[["HOS",14,14],["2KI",1,3]]},{"id":167,"iso":"2027-06-17","date_ta":"ஜூன் 17","wk_ta":"வியா","reading":"2 இராஜாக்கள் 4–7","ch":4,"r":[["2KI",4,7]]},{"id":168,"iso":"2027-06-18","date_ta":"ஜூன் 18","wk_ta":"வெள்","reading":"2 இராஜாக்கள் 8–11","ch":4,"r":[["2KI",8,11]]},{"id":169,"iso":"2027-06-19","date_ta":"ஜூன் 19","wk_ta":"சனி","reading":"2 இராஜாக்கள் 12–15","ch":4,"r":[["2KI",12,15]]},{"id":170,"iso":"2027-06-20","date_ta":"ஜூன் 20","wk_ta":"ஞாயி","reading":"2 இராஜாக்கள் 16–17, மீகா 1–2","ch":4,"r":[["2KI",16,17],["MIC",1,2]]},{"id":171,"iso":"2027-06-21","date_ta":"ஜூன் 21","wk_ta":"திங்","reading":"மீகா 3–6","ch":4,"r":[["MIC",3,6]]},{"id":172,"iso":"2027-06-22","date_ta":"ஜூன் 22","wk_ta":"செவ்","reading":"மீகா 7, ஏசாயா 1–3","ch":4,"r":[["MIC",7,7],["ISA",1,3]]},{"id":173,"iso":"2027-06-23","date_ta":"ஜூன் 23","wk_ta":"புத","reading":"ஏசாயா 4–7","ch":4,"r":[["ISA",4,7]]},{"id":174,"iso":"2027-06-24","date_ta":"ஜூன் 24","wk_ta":"வியா","reading":"ஏசாயா 8–11","ch":4,"r":[["ISA",8,11]]},{"id":175,"iso":"2027-06-25","date_ta":"ஜூன் 25","wk_ta":"வெள்","reading":"ஏசாயா 12–15","ch":4,"r":[["ISA",12,15]]},{"id":176,"iso":"2027-06-26","date_ta":"ஜூன் 26","wk_ta":"சனி","reading":"ஏசாயா 16–19","ch":4,"r":[["ISA",16,19]]},{"id":177,"iso":"2027-06-27","date_ta":"ஜூன் 27","wk_ta":"ஞாயி","reading":"ஏசாயா 20–23","ch":4,"r":[["ISA",20,23]]},{"id":178,"iso":"2027-06-28","date_ta":"ஜூன் 28","wk_ta":"திங்","reading":"ஏசாயா 24–27","ch":4,"r":[["ISA",24,27]]},{"id":179,"iso":"2027-06-29","date_ta":"ஜூன் 29","wk_ta":"செவ்","reading":"ஏசாயா 28–31","ch":4,"r":[["ISA",28,31]]},{"id":180,"iso":"2027-06-30","date_ta":"ஜூன் 30","wk_ta":"புத","reading":"ஏசாயா 32–35","ch":4,"r":[["ISA",32,35]]},{"id":181,"iso":"2027-07-01","date_ta":"ஜூலை 1","wk_ta":"வியா","reading":"ஏசாயா 36–39","ch":4,"r":[["ISA",36,39]]}]},{"num":7,"era_ta":"யூதாவின் இறுதி அரசர்கள் & பாபிலோனிய எச்சரிக்கை","covenant":"புதிய உடன்படிக்கை வாக்குத்தத்தம் (எரேமியா 31:31)","date_range_ta":"ஜூலை 2 – ஆகஸ்ட் 1, 2027","date_range_short":"ஜூலை 2 – ஆக 1","testament":"OT","total_chapters":109,"narrative":"எசேக்கியா மற்றும் யோசியா போன்ற நல்ல அரசர்களின் சீர்திருத்தங்களுக்குப் பிறகும், யூதா விக்கிரகாராதனையில் நிலைத்ததால் கி.மு. 586-இல் எருசலேம் ஆலயம் பாபிலோனியரால் அழிக்கப்படுகிறது. ஆனால் இந்த இருளிலும் ஏசாயா 53 (பாடுபடும் தாசன்) மற்றும் எரேமியா 31 (புதிய உடன்படிக்கை) ஆகிய மகத்தான நம்பிக்கை வெளிச்சங்கள் பிரகாசிக்கின்றன.","pastoral_focus":["ஏசாயா 40–66-இல் உள்ள நான்கு 'கர்த்தருடைய தாசன் பாடல்களை' (Servant Songs: 42, 49, 50, 52–53) புதிய ஏற்பாட்டு சுவிசேஷங்களோடு ஒப்பிடுங்கள்.","எரேமியாவின் 40 ஆண்டு கண்ணீர் ஊழியம், எதிர்ப்புகளின் மத்தியிலும் உண்மையாய் நிற்கும் போதகரின் மனப்பான்மையைக் கற்றுத்தருகிறது.","எரேமியா 31:31–34-இல் உள்ள 'புதிய உடன்படிக்கை' பழைய ஏற்பாட்டிலிருந்து புதிய ஏற்பாட்டிற்கான பாலமாகும்."],"days":[{"id":182,"iso":"2027-07-02","date_ta":"ஜூலை 2","wk_ta":"வெள்","reading":"ஏசாயா 40–43","ch":4,"r":[["ISA",40,43]]},{"id":183,"iso":"2027-07-03","date_ta":"ஜூலை 3","wk_ta":"சனி","reading":"ஏசாயா 44–47","ch":4,"r":[["ISA",44,47]]},{"id":184,"iso":"2027-07-04","date_ta":"ஜூலை 4","wk_ta":"ஞாயி","reading":"ஏசாயா 48–51","ch":4,"r":[["ISA",48,51]]},{"id":185,"iso":"2027-07-05","date_ta":"ஜூலை 5","wk_ta":"திங்","reading":"ஏசாயா 52–55","ch":4,"r":[["ISA",52,55]]},{"id":186,"iso":"2027-07-06","date_ta":"ஜூலை 6","wk_ta":"செவ்","reading":"ஏசாயா 56–59","ch":4,"r":[["ISA",56,59]]},{"id":187,"iso":"2027-07-07","date_ta":"ஜூலை 7","wk_ta":"புத","reading":"ஏசாயா 60–63","ch":4,"r":[["ISA",60,63]]},{"id":188,"iso":"2027-07-08","date_ta":"ஜூலை 8","wk_ta":"வியா","reading":"ஏசாயா 64–66, 2 இராஜாக்கள் 18","ch":4,"r":[["ISA",64,66],["2KI",18,18]]},{"id":189,"iso":"2027-07-09","date_ta":"ஜூலை 9","wk_ta":"வெள்","reading":"2 இராஜாக்கள் 19–22","ch":4,"r":[["2KI",19,22]]},{"id":190,"iso":"2027-07-10","date_ta":"ஜூலை 10","wk_ta":"சனி","reading":"2 இராஜாக்கள் 23–25, 2 நாளாகமம் 29","ch":4,"r":[["2KI",23,25],["2CH",29,29]]},{"id":191,"iso":"2027-07-11","date_ta":"ஜூலை 11","wk_ta":"ஞாயி","reading":"2 நாளாகமம் 30–33","ch":4,"r":[["2CH",30,33]]},{"id":192,"iso":"2027-07-12","date_ta":"ஜூலை 12","wk_ta":"திங்","reading":"2 நாளாகமம் 34–36, நாகூம் 1","ch":4,"r":[["2CH",34,36],["NAM",1,1]]},{"id":193,"iso":"2027-07-13","date_ta":"ஜூலை 13","wk_ta":"செவ்","reading":"நாகூம் 2–3, செப்பனியா 1–2","ch":4,"r":[["NAM",2,3],["ZEP",1,2]]},{"id":194,"iso":"2027-07-14","date_ta":"ஜூலை 14","wk_ta":"புத","reading":"செப்பனியா 3, ஆபகூக் 1–3","ch":4,"r":[["ZEP",3,3],["HAB",1,3]]},{"id":195,"iso":"2027-07-15","date_ta":"ஜூலை 15","wk_ta":"வியா","reading":"எரேமியா 1–4","ch":4,"r":[["JER",1,4]]},{"id":196,"iso":"2027-07-16","date_ta":"ஜூலை 16","wk_ta":"வெள்","reading":"எரேமியா 5–8","ch":4,"r":[["JER",5,8]]},{"id":197,"iso":"2027-07-17","date_ta":"ஜூலை 17","wk_ta":"சனி","reading":"எரேமியா 9–12","ch":4,"r":[["JER",9,12]]},{"id":198,"iso":"2027-07-18","date_ta":"ஜூலை 18","wk_ta":"ஞாயி","reading":"எரேமியா 13–15","ch":3,"r":[["JER",13,15]]},{"id":199,"iso":"2027-07-19","date_ta":"ஜூலை 19","wk_ta":"திங்","reading":"எரேமியா 16–18","ch":3,"r":[["JER",16,18]]},{"id":200,"iso":"2027-07-20","date_ta":"ஜூலை 20","wk_ta":"செவ்","reading":"எரேமியா 19–21","ch":3,"r":[["JER",19,21]]},{"id":201,"iso":"2027-07-21","date_ta":"ஜூலை 21","wk_ta":"புத","reading":"எரேமியா 22–24","ch":3,"r":[["JER",22,24]]},{"id":202,"iso":"2027-07-22","date_ta":"ஜூலை 22","wk_ta":"வியா","reading":"எரேமியா 25–27","ch":3,"r":[["JER",25,27]]},{"id":203,"iso":"2027-07-23","date_ta":"ஜூலை 23","wk_ta":"வெள்","reading":"எரேமியா 28–30","ch":3,"r":[["JER",28,30]]},{"id":204,"iso":"2027-07-24","date_ta":"ஜூலை 24","wk_ta":"சனி","reading":"எரேமியா 31–33","ch":3,"r":[["JER",31,33]]},{"id":205,"iso":"2027-07-25","date_ta":"ஜூலை 25","wk_ta":"ஞாயி","reading":"எரேமியா 34–36","ch":3,"r":[["JER",34,36]]},{"id":206,"iso":"2027-07-26","date_ta":"ஜூலை 26","wk_ta":"திங்","reading":"எரேமியா 37–39","ch":3,"r":[["JER",37,39]]},{"id":207,"iso":"2027-07-27","date_ta":"ஜூலை 27","wk_ta":"செவ்","reading":"எரேமியா 40–42","ch":3,"r":[["JER",40,42]]},{"id":208,"iso":"2027-07-28","date_ta":"ஜூலை 28","wk_ta":"புத","reading":"எரேமியா 43–45","ch":3,"r":[["JER",43,45]]},{"id":209,"iso":"2027-07-29","date_ta":"ஜூலை 29","wk_ta":"வியா","reading":"எரேமியா 46–48","ch":3,"r":[["JER",46,48]]},{"id":210,"iso":"2027-07-30","date_ta":"ஜூலை 30","wk_ta":"வெள்","reading":"எரேமியா 49–51","ch":3,"r":[["JER",49,51]]},{"id":211,"iso":"2027-07-31","date_ta":"ஜூலை 31","wk_ta":"சனி","reading":"எரேமியா 52, புலம்பல் 1–2","ch":3,"r":[["JER",52,52],["LAM",1,2]]},{"id":212,"iso":"2027-08-01","date_ta":"ஆக 1","wk_ta":"ஞாயி","reading":"புலம்பல் 3–5","ch":3,"r":[["LAM",3,5]]}]},{"num":8,"era_ta":"பாபிலோனிய சிறையிருப்பு & எருசலேம் மீள்குடியேற்றம்","covenant":"70 ஆண்டுகளுக்குப் பின் திரும்புதல் & ஆலய மறுகட்டுமானம்","date_range_ta":"ஆகஸ்ட் 2 – செப்டம்பர் 1, 2027","date_range_short":"ஆக 2 – செப் 1","testament":"OT","total_chapters":113,"narrative":"பாபிலோனில் சிறைப்பட்டிருந்த ஜனங்களுக்கு எசேக்கியேல் தேவ மகிமையையும் புதிய இருதயத்தையும் (எசே 36–37) அறிவிக்கிறார்; தானியேல் புறஜாதி சாம்ராஜ்யங்களின் மத்தியில் தேவ ஆளுகையையும் மேசியாவின் காலக்கணிப்பையும் வெளிப்படுத்துகிறார். பின்னர் கோரேஸ் ராஜாவின் கட்டளையால் செருபாபேல், எஸ்றா, நெகேமியா தலைமையில் மூன்று கட்டங்களாகத் திரும்பி ஆலயத்தையும் மதிலையும் கட்டுகிறார்கள்.","pastoral_focus":["எஸ்றா 1–6 (முதல் திரும்புதல் + ஆகாய், சகரியா) → எஸ்தர் (பெர்சியாவில் யூதர் பாதுகாப்பு) → எஸ்றா 7–10 (ஆவிக்குரிய சீர்திருத்தம்) → நெகேமியா (மதில் கட்டுதல்) → மல்கியா என்ற சரியான வரலாற்று வரிசையைக் கவனியுங்கள்.","மல்கியா 4:5–6-க்குப் பிறகு சுமார் 400 ஆண்டுகள் தீர்க்கதரிசன அமைதி நிலவியது (இடைக்கால வரலாறு: பெர்சியா → கிரேக்க அலெக்சாண்டர் → மக்கபேயர் → ரோம சாம்ராஜ்யம்). இதுவே புதிய ஏற்பாட்டுப் பின்னணியைத் தயார் செய்தது."],"days":[{"id":213,"iso":"2027-08-02","date_ta":"ஆக 2","wk_ta":"திங்","reading":"எசேக்கியேல் 1–4","ch":4,"r":[["EZK",1,4]]},{"id":214,"iso":"2027-08-03","date_ta":"ஆக 3","wk_ta":"செவ்","reading":"எசேக்கியேல் 5–8","ch":4,"r":[["EZK",5,8]]},{"id":215,"iso":"2027-08-04","date_ta":"ஆக 4","wk_ta":"புத","reading":"எசேக்கியேல் 9–12","ch":4,"r":[["EZK",9,12]]},{"id":216,"iso":"2027-08-05","date_ta":"ஆக 5","wk_ta":"வியா","reading":"எசேக்கியேல் 13–16","ch":4,"r":[["EZK",13,16]]},{"id":217,"iso":"2027-08-06","date_ta":"ஆக 6","wk_ta":"வெள்","reading":"எசேக்கியேல் 17–20","ch":4,"r":[["EZK",17,20]]},{"id":218,"iso":"2027-08-07","date_ta":"ஆக 7","wk_ta":"சனி","reading":"எசேக்கியேல் 21–24","ch":4,"r":[["EZK",21,24]]},{"id":219,"iso":"2027-08-08","date_ta":"ஆக 8","wk_ta":"ஞாயி","reading":"எசேக்கியேல் 25–28","ch":4,"r":[["EZK",25,28]]},{"id":220,"iso":"2027-08-09","date_ta":"ஆக 9","wk_ta":"திங்","reading":"எசேக்கியேல் 29–32","ch":4,"r":[["EZK",29,32]]},{"id":221,"iso":"2027-08-10","date_ta":"ஆக 10","wk_ta":"செவ்","reading":"எசேக்கியேல் 33–36","ch":4,"r":[["EZK",33,36]]},{"id":222,"iso":"2027-08-11","date_ta":"ஆக 11","wk_ta":"புத","reading":"எசேக்கியேல் 37–40","ch":4,"r":[["EZK",37,40]]},{"id":223,"iso":"2027-08-12","date_ta":"ஆக 12","wk_ta":"வியா","reading":"எசேக்கியேல் 41–44","ch":4,"r":[["EZK",41,44]]},{"id":224,"iso":"2027-08-13","date_ta":"ஆக 13","wk_ta":"வெள்","reading":"எசேக்கியேல் 45–48","ch":4,"r":[["EZK",45,48]]},{"id":225,"iso":"2027-08-14","date_ta":"ஆக 14","wk_ta":"சனி","reading":"தானியேல் 1–4","ch":4,"r":[["DAN",1,4]]},{"id":226,"iso":"2027-08-15","date_ta":"ஆக 15","wk_ta":"ஞாயி","reading":"தானியேல் 5–8","ch":4,"r":[["DAN",5,8]]},{"id":227,"iso":"2027-08-16","date_ta":"ஆக 16","wk_ta":"திங்","reading":"தானியேல் 9–12","ch":4,"r":[["DAN",9,12]]},{"id":228,"iso":"2027-08-17","date_ta":"ஆக 17","wk_ta":"செவ்","reading":"எஸ்றா 1–4","ch":4,"r":[["EZR",1,4]]},{"id":229,"iso":"2027-08-18","date_ta":"ஆக 18","wk_ta":"புத","reading":"எஸ்றா 5–6, ஆகாய் 1–2","ch":4,"r":[["EZR",5,6],["HAG",1,2]]},{"id":230,"iso":"2027-08-19","date_ta":"ஆக 19","wk_ta":"வியா","reading":"சகரியா 1–4","ch":4,"r":[["ZEC",1,4]]},{"id":231,"iso":"2027-08-20","date_ta":"ஆக 20","wk_ta":"வெள்","reading":"சகரியா 5–8","ch":4,"r":[["ZEC",5,8]]},{"id":232,"iso":"2027-08-21","date_ta":"ஆக 21","wk_ta":"சனி","reading":"சகரியா 9–12","ch":4,"r":[["ZEC",9,12]]},{"id":233,"iso":"2027-08-22","date_ta":"ஆக 22","wk_ta":"ஞாயி","reading":"சகரியா 13–14, எஸ்தர் 1","ch":3,"r":[["ZEC",13,14],["EST",1,1]]},{"id":234,"iso":"2027-08-23","date_ta":"ஆக 23","wk_ta":"திங்","reading":"எஸ்தர் 2–4","ch":3,"r":[["EST",2,4]]},{"id":235,"iso":"2027-08-24","date_ta":"ஆக 24","wk_ta":"செவ்","reading":"எஸ்தர் 5–7","ch":3,"r":[["EST",5,7]]},{"id":236,"iso":"2027-08-25","date_ta":"ஆக 25","wk_ta":"புத","reading":"எஸ்தர் 8–10","ch":3,"r":[["EST",8,10]]},{"id":237,"iso":"2027-08-26","date_ta":"ஆக 26","wk_ta":"வியா","reading":"எஸ்றா 7–9","ch":3,"r":[["EZR",7,9]]},{"id":238,"iso":"2027-08-27","date_ta":"ஆக 27","wk_ta":"வெள்","reading":"எஸ்றா 10, நெகேமியா 1–2","ch":3,"r":[["EZR",10,10],["NEH",1,2]]},{"id":239,"iso":"2027-08-28","date_ta":"ஆக 28","wk_ta":"சனி","reading":"நெகேமியா 3–5","ch":3,"r":[["NEH",3,5]]},{"id":240,"iso":"2027-08-29","date_ta":"ஆக 29","wk_ta":"ஞாயி","reading":"நெகேமியா 6–8","ch":3,"r":[["NEH",6,8]]},{"id":241,"iso":"2027-08-30","date_ta":"ஆக 30","wk_ta":"திங்","reading":"நெகேமியா 9–11","ch":3,"r":[["NEH",9,11]]},{"id":242,"iso":"2027-08-31","date_ta":"ஆக 31","wk_ta":"செவ்","reading":"நெகேமியா 12–13, மல்கியா 1","ch":3,"r":[["NEH",12,13],["MAL",1,1]]},{"id":243,"iso":"2027-09-01","date_ta":"செப் 1","wk_ta":"புத","reading":"மல்கியா 2–4","ch":3,"r":[["MAL",2,4]]}]},{"num":9,"era_ta":"மேசியாவின் வருகை, சுவிசேஷங்கள் & திருச்சபையின் பிறப்பு","covenant":"ஆபிரகாம்–தாவீது வம்ச நிறைவு: இயேசு கிறிஸ்து","date_range_ta":"செப்டம்பர் 2 – அக்டோபர் 1, 2027","date_range_short":"செப் 2 – அக் 1","testament":"NT","total_chapters":114,"narrative":"400 ஆண்டு அமைதியைத் தொடர்ந்து, 'காலம் நிறைவேறினபோது' தேவன் தம் குமாரனை அனுப்பினார். வரலாற்று ஒழுங்கோடு எழுதிய லூக்காவில் தொடங்கி, யூத வம்சாவளியைக் காட்டும் மத்தேயு, செயல்வீரர் மாற்கு, நித்திய வார்த்தையான யோவான் ஆகிய நான்கு கோணங்களிலும் கிறிஸ்துவைத் தரிசித்து, பெந்தெகொஸ்தே சபையின் வளர்ச்சியோடு (அப் 1–14) மிக முந்தைய நிருபங்களான யாக்கோபு, கலாத்தியரை இணைக்கிறோம்.","pastoral_focus":["மத்தேயு 1 (ஆபிரகாம் வழியே அரச வம்சம்) மற்றும் லூக்கா 3 (ஆதாம் வழியே மானிட வம்சம்) ஆகிய இரு வம்சாவளிகளும் பழைய ஏற்பாட்டின் 8 மாத வாசிப்பை இயேசுவில் ஒருங்கிணைப்பதைக் காணுங்கள்.","அப்போஸ்தலர் 1–14-ஐ வாசிக்கும்போது, எருசலேம் → யூதேயா → சமாரியா → அந்தியோகியா என நற்செய்தி விரிவடைந்த வரலாற்றுப் பாதையைக் குறித்துக் கொள்ளுங்கள்.","கலாத்தியர் நிருபத்தை அப்போஸ்தலர் 15-ஆம் அதிகார எருசலேம் ஆலோசனைச் சங்கத்தின் பின்னணியில் படிப்பது கிருபை–நியாயப்பிரமாண இறையியலைத் தெளிவாக்கும்."],"days":[{"id":244,"iso":"2027-09-02","date_ta":"செப் 2","wk_ta":"வியா","reading":"லூக்கா 1–4","ch":4,"r":[["LUK",1,4]]},{"id":245,"iso":"2027-09-03","date_ta":"செப் 3","wk_ta":"வெள்","reading":"லூக்கா 5–8","ch":4,"r":[["LUK",5,8]]},{"id":246,"iso":"2027-09-04","date_ta":"செப் 4","wk_ta":"சனி","reading":"லூக்கா 9–12","ch":4,"r":[["LUK",9,12]]},{"id":247,"iso":"2027-09-05","date_ta":"செப் 5","wk_ta":"ஞாயி","reading":"லூக்கா 13–16","ch":4,"r":[["LUK",13,16]]},{"id":248,"iso":"2027-09-06","date_ta":"செப் 6","wk_ta":"திங்","reading":"லூக்கா 17–20","ch":4,"r":[["LUK",17,20]]},{"id":249,"iso":"2027-09-07","date_ta":"செப் 7","wk_ta":"செவ்","reading":"லூக்கா 21–24","ch":4,"r":[["LUK",21,24]]},{"id":250,"iso":"2027-09-08","date_ta":"செப் 8","wk_ta":"புத","reading":"மத்தேயு 1–4","ch":4,"r":[["MAT",1,4]]},{"id":251,"iso":"2027-09-09","date_ta":"செப் 9","wk_ta":"வியா","reading":"மத்தேயு 5–8","ch":4,"r":[["MAT",5,8]]},{"id":252,"iso":"2027-09-10","date_ta":"செப் 10","wk_ta":"வெள்","reading":"மத்தேயு 9–12","ch":4,"r":[["MAT",9,12]]},{"id":253,"iso":"2027-09-11","date_ta":"செப் 11","wk_ta":"சனி","reading":"மத்தேயு 13–16","ch":4,"r":[["MAT",13,16]]},{"id":254,"iso":"2027-09-12","date_ta":"செப் 12","wk_ta":"ஞாயி","reading":"மத்தேயு 17–20","ch":4,"r":[["MAT",17,20]]},{"id":255,"iso":"2027-09-13","date_ta":"செப் 13","wk_ta":"திங்","reading":"மத்தேயு 21–24","ch":4,"r":[["MAT",21,24]]},{"id":256,"iso":"2027-09-14","date_ta":"செப் 14","wk_ta":"செவ்","reading":"மத்தேயு 25–28","ch":4,"r":[["MAT",25,28]]},{"id":257,"iso":"2027-09-15","date_ta":"செப் 15","wk_ta":"புத","reading":"மாற்கு 1–4","ch":4,"r":[["MRK",1,4]]},{"id":258,"iso":"2027-09-16","date_ta":"செப் 16","wk_ta":"வியா","reading":"மாற்கு 5–8","ch":4,"r":[["MRK",5,8]]},{"id":259,"iso":"2027-09-17","date_ta":"செப் 17","wk_ta":"வெள்","reading":"மாற்கு 9–12","ch":4,"r":[["MRK",9,12]]},{"id":260,"iso":"2027-09-18","date_ta":"செப் 18","wk_ta":"சனி","reading":"மாற்கு 13–16","ch":4,"r":[["MRK",13,16]]},{"id":261,"iso":"2027-09-19","date_ta":"செப் 19","wk_ta":"ஞாயி","reading":"யோவான் 1–4","ch":4,"r":[["JHN",1,4]]},{"id":262,"iso":"2027-09-20","date_ta":"செப் 20","wk_ta":"திங்","reading":"யோவான் 5–8","ch":4,"r":[["JHN",5,8]]},{"id":263,"iso":"2027-09-21","date_ta":"செப் 21","wk_ta":"செவ்","reading":"யோவான் 9–12","ch":4,"r":[["JHN",9,12]]},{"id":264,"iso":"2027-09-22","date_ta":"செப் 22","wk_ta":"புத","reading":"யோவான் 13–16","ch":4,"r":[["JHN",13,16]]},{"id":265,"iso":"2027-09-23","date_ta":"செப் 23","wk_ta":"வியா","reading":"யோவான் 17–20","ch":4,"r":[["JHN",17,20]]},{"id":266,"iso":"2027-09-24","date_ta":"செப் 24","wk_ta":"வெள்","reading":"யோவான் 21, அப்போஸ்தலர் 1–3","ch":4,"r":[["JHN",21,21],["ACT",1,3]]},{"id":267,"iso":"2027-09-25","date_ta":"செப் 25","wk_ta":"சனி","reading":"அப்போஸ்தலர் 4–7","ch":4,"r":[["ACT",4,7]]},{"id":268,"iso":"2027-09-26","date_ta":"செப் 26","wk_ta":"ஞாயி","reading":"அப்போஸ்தலர் 8–10","ch":3,"r":[["ACT",8,10]]},{"id":269,"iso":"2027-09-27","date_ta":"செப் 27","wk_ta":"திங்","reading":"அப்போஸ்தலர் 11–13","ch":3,"r":[["ACT",11,13]]},{"id":270,"iso":"2027-09-28","date_ta":"செப் 28","wk_ta":"செவ்","reading":"அப்போஸ்தலர் 14, யாக்கோபு 1–2","ch":3,"r":[["ACT",14,14],["JAS",1,2]]},{"id":271,"iso":"2027-09-29","date_ta":"செப் 29","wk_ta":"புத","reading":"யாக்கோபு 3–5","ch":3,"r":[["JAS",3,5]]},{"id":272,"iso":"2027-09-30","date_ta":"செப் 30","wk_ta":"வியா","reading":"கலாத்தியர் 1–3","ch":3,"r":[["GAL",1,3]]},{"id":273,"iso":"2027-10-01","date_ta":"அக் 1","wk_ta":"வெள்","reading":"கலாத்தியர் 4–6","ch":3,"r":[["GAL",4,6]]}]},{"num":10,"era_ta":"அப்போஸ்தலர் ஊழியம், நிருபங்கள் & நித்திய நிறைவு","covenant":"திருச்சபையின் கட்டமைப்பு & புதிய வானம் புதிய பூமி","date_range_ta":"அக்டோபர் 2 – நவம்பர் 1, 2027","date_range_short":"அக் 2 – நவ 1","testament":"NT","total_chapters":146,"narrative":"இறுதி மாதத்தில் அப்போஸ்தலர் 15–28-இன் மிஷனரி பயணங்களோடு பவுலின் ஒவ்வொரு நிருபமும் அது எழுதப்பட்ட வரலாற்றுத் தருணத்திலேயே இணைக்கப்பட்டுள்ளது (2-ஆம் பயணம் → தெசலோனிக்கேயர்; 3-ஆம் பயணம் → கொரிந்தியர், ரோமர்; ரோம சிறை → சிறை நிருபங்கள்; இறுதி ஊழியம் → போதக நிருபங்கள்). இறுதியில் ஆதியாகமம் 1–2-இல் தொடங்கிய ஏதேன் தோட்டம் வெளிப்படுத்தின விசேஷம் 21–22-இல் புதிய எருசலேமாக நிறைவடைகிறது.","pastoral_focus":["1 & 2 தீமோத்தேயு மற்றும் தீத்து ஆகிய 'போதக நிருபங்கள்' (Pastoral Epistles) சபை நிர்வாகம், மூப்பர்–உதவிக்காரர் தகுதிகள் மற்றும் ஆரோக்கியமான உபதேசத்திற்கான நேரடி கையேடுகள்.","எபிரெயர் நிருபம் நீங்கள் 2-ஆம் மாதத்தில் வாசித்த லேவியராகமத்தின் முழு இறையியல் விளக்கமாகும்.","குறிப்பு: இம்மாதத்தில் அதிகார எண்ணிக்கை (146) சற்று அதிகமாகத் தோன்றினாலும், பிலேமோன், 2–3 யோவான், யூதா, தீத்து போன்ற பல சிறிய அதிகாரங்கள் உள்ளதால் தினசரி வாசிப்பு நேரம் சமமாகவே இருக்கும்."],"days":[{"id":274,"iso":"2027-10-02","date_ta":"அக் 2","wk_ta":"சனி","reading":"அப்போஸ்தலர் 15–18, 1 தெசலோனிக்கேயர் 1","ch":5,"r":[["ACT",15,18],["1TH",1,1]]},{"id":275,"iso":"2027-10-03","date_ta":"அக் 3","wk_ta":"ஞாயி","reading":"1 தெசலோனிக்கேயர் 2–5, 2 தெசலோனிக்கேயர் 1","ch":5,"r":[["1TH",2,5],["2TH",1,1]]},{"id":276,"iso":"2027-10-04","date_ta":"அக் 4","wk_ta":"திங்","reading":"2 தெசலோனிக்கேயர் 2–3, அப்போஸ்தலர் 19–20, 1 கொரிந்தியர் 1","ch":5,"r":[["2TH",2,3],["ACT",19,20],["1CO",1,1]]},{"id":277,"iso":"2027-10-05","date_ta":"அக் 5","wk_ta":"செவ்","reading":"1 கொரிந்தியர் 2–6","ch":5,"r":[["1CO",2,6]]},{"id":278,"iso":"2027-10-06","date_ta":"அக் 6","wk_ta":"புத","reading":"1 கொரிந்தியர் 7–11","ch":5,"r":[["1CO",7,11]]},{"id":279,"iso":"2027-10-07","date_ta":"அக் 7","wk_ta":"வியா","reading":"1 கொரிந்தியர் 12–16","ch":5,"r":[["1CO",12,16]]},{"id":280,"iso":"2027-10-08","date_ta":"அக் 8","wk_ta":"வெள்","reading":"2 கொரிந்தியர் 1–5","ch":5,"r":[["2CO",1,5]]},{"id":281,"iso":"2027-10-09","date_ta":"அக் 9","wk_ta":"சனி","reading":"2 கொரிந்தியர் 6–10","ch":5,"r":[["2CO",6,10]]},{"id":282,"iso":"2027-10-10","date_ta":"அக் 10","wk_ta":"ஞாயி","reading":"2 கொரிந்தியர் 11–13, ரோமர் 1–2","ch":5,"r":[["2CO",11,13],["ROM",1,2]]},{"id":283,"iso":"2027-10-11","date_ta":"அக் 11","wk_ta":"திங்","reading":"ரோமர் 3–7","ch":5,"r":[["ROM",3,7]]},{"id":284,"iso":"2027-10-12","date_ta":"அக் 12","wk_ta":"செவ்","reading":"ரோமர் 8–12","ch":5,"r":[["ROM",8,12]]},{"id":285,"iso":"2027-10-13","date_ta":"அக் 13","wk_ta":"புத","reading":"ரோமர் 13–16, அப்போஸ்தலர் 21","ch":5,"r":[["ROM",13,16],["ACT",21,21]]},{"id":286,"iso":"2027-10-14","date_ta":"அக் 14","wk_ta":"வியா","reading":"அப்போஸ்தலர் 22–26","ch":5,"r":[["ACT",22,26]]},{"id":287,"iso":"2027-10-15","date_ta":"அக் 15","wk_ta":"வெள்","reading":"அப்போஸ்தலர் 27–28, எபேசியர் 1–3","ch":5,"r":[["ACT",27,28],["EPH",1,3]]},{"id":288,"iso":"2027-10-16","date_ta":"அக் 16","wk_ta":"சனி","reading":"எபேசியர் 4–6, பிலிப்பியர் 1–2","ch":5,"r":[["EPH",4,6],["PHP",1,2]]},{"id":289,"iso":"2027-10-17","date_ta":"அக் 17","wk_ta":"ஞாயி","reading":"பிலிப்பியர் 3–4, கொலோசெயர் 1–3","ch":5,"r":[["PHP",3,4],["COL",1,3]]},{"id":290,"iso":"2027-10-18","date_ta":"அக் 18","wk_ta":"திங்","reading":"கொலோசெயர் 4, பிலேமோன், 1 தீமோத்தேயு 1–3","ch":5,"r":[["COL",4,4],["PHM",1,1],["1TI",1,3]]},{"id":291,"iso":"2027-10-19","date_ta":"அக் 19","wk_ta":"செவ்","reading":"1 தீமோத்தேயு 4–6, தீத்து 1–2","ch":5,"r":[["1TI",4,6],["TIT",1,2]]},{"id":292,"iso":"2027-10-20","date_ta":"அக் 20","wk_ta":"புத","reading":"தீத்து 3, 2 தீமோத்தேயு 1–4","ch":5,"r":[["TIT",3,3],["2TI",1,4]]},{"id":293,"iso":"2027-10-21","date_ta":"அக் 21","wk_ta":"வியா","reading":"எபிரெயர் 1–5","ch":5,"r":[["HEB",1,5]]},{"id":294,"iso":"2027-10-22","date_ta":"அக் 22","wk_ta":"வெள்","reading":"எபிரெயர் 6–10","ch":5,"r":[["HEB",6,10]]},{"id":295,"iso":"2027-10-23","date_ta":"அக் 23","wk_ta":"சனி","reading":"எபிரெயர் 11–13, 1 பேதுரு 1–2","ch":5,"r":[["HEB",11,13],["1PE",1,2]]},{"id":296,"iso":"2027-10-24","date_ta":"அக் 24","wk_ta":"ஞாயி","reading":"1 பேதுரு 3–5, 2 பேதுரு 1","ch":4,"r":[["1PE",3,5],["2PE",1,1]]},{"id":297,"iso":"2027-10-25","date_ta":"அக் 25","wk_ta":"திங்","reading":"2 பேதுரு 2–3, யூதா, 1 யோவான் 1","ch":4,"r":[["2PE",2,3],["JUD",1,1],["1JN",1,1]]},{"id":298,"iso":"2027-10-26","date_ta":"அக் 26","wk_ta":"செவ்","reading":"1 யோவான் 2–5","ch":4,"r":[["1JN",2,5]]},{"id":299,"iso":"2027-10-27","date_ta":"அக் 27","wk_ta":"புத","reading":"2 யோவான், 3 யோவான், வெளிப்படுத்தின விசேஷம் 1–2","ch":4,"r":[["2JN",1,1],["3JN",1,1],["REV",1,2]]},{"id":300,"iso":"2027-10-28","date_ta":"அக் 28","wk_ta":"வியா","reading":"வெளிப்படுத்தின விசேஷம் 3–6","ch":4,"r":[["REV",3,6]]},{"id":301,"iso":"2027-10-29","date_ta":"அக் 29","wk_ta":"வெள்","reading":"வெளிப்படுத்தின விசேஷம் 7–10","ch":4,"r":[["REV",7,10]]},{"id":302,"iso":"2027-10-30","date_ta":"அக் 30","wk_ta":"சனி","reading":"வெளிப்படுத்தின விசேஷம் 11–14","ch":4,"r":[["REV",11,14]]},{"id":303,"iso":"2027-10-31","date_ta":"அக் 31","wk_ta":"ஞாயி","reading":"வெளிப்படுத்தின விசேஷம் 15–18","ch":4,"r":[["REV",15,18]]},{"id":304,"iso":"2027-11-01","date_ta":"நவ 1","wk_ta":"திங்","reading":"வெளிப்படுத்தின விசேஷம் 19–22","ch":4,"r":[["REV",19,22]]}]}];
 const ALL_DAYS = MONTHS.flatMap(m => m.days.map(d => ({ ...d, monthNum: m.num, era_ta: m.era_ta })));
-const STORAGE_KEY = 'tamil_bible_plan_2027_v1';
+const STORAGE_KEY = 'tamil_bible_plan_2027_v2';
+const BIBLE_CACHE_NAME = 'tamil-bible-books-v1';
+const CDN_PRIMARY = 'https://cdn.jsdelivr.net/gh/aruljohn/Bible-tamil@main/';
+const CDN_FALLBACK = 'https://raw.githubusercontent.com/aruljohn/Bible-tamil/main/';
 
+const bookMemCache = {};
 let state = {
   completed: {},
   notes: {},
   theme: 'light',
+  fontSize: 17,
+  activeTab: 'daily',
+  currentDayId: 1,
   selectedMonth: 1,
   filter: 'all',
   search: '',
-  activeTab: 'plan',
   openNoteId: null,
-  showFocus: false
+  showFocus: false,
+  bibleTestament: 'ALL',
+  bibleBookId: 'GEN',
+  bibleChapter: 1,
+  bibleSearch: '',
+  chaptersOpen: false
 };
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('tamil_bible_plan_2027_v1');
     if (raw) {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === 'object') {
-        state.completed = parsed.completed || {};
-        state.notes = parsed.notes || {};
-        state.theme = parsed.theme === 'dark' ? 'dark' : 'light';
+      const p = JSON.parse(raw);
+      if (p && typeof p === 'object') {
+        state.completed = p.completed || {};
+        state.notes = p.notes || {};
+        state.theme = p.theme === 'dark' ? 'dark' : 'light';
+        if (typeof p.fontSize === 'number') state.fontSize = Math.min(24, Math.max(14, p.fontSize));
       }
     }
   } catch (e) {}
@@ -862,7 +896,8 @@ function saveState() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       completed: state.completed,
       notes: state.notes,
-      theme: state.theme
+      theme: state.theme,
+      fontSize: state.fontSize
     }));
   } catch (e) {}
 }
@@ -876,33 +911,80 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
 }
 
-function applyTheme() {
-  document.documentElement.setAttribute('data-theme', state.theme);
-  const btn = document.getElementById('themeBtn');
-  btn.textContent = state.theme === 'dark' ? '☀️ பகல்' : '🌙 இரவு';
+function escapeHtml(str) {
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
-function getFocusDay() {
+function applyThemeAndFont() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.documentElement.style.setProperty('--reader-size', state.fontSize + 'px');
+  document.getElementById('themeBtn').textContent = state.theme === 'dark' ? '☀️' : '🌙';
+}
+
+async function fetchBookData(bookId) {
+  if (bookMemCache[bookId]) return bookMemCache[bookId];
+  const book = BOOK_MAP[bookId];
+  if (!book) throw new Error('Book not found');
+  const encoded = encodeURIComponent(book.file + '.json');
+  const urls = [CDN_PRIMARY + encoded, CDN_FALLBACK + encoded];
+
+  // Try Cache API first for instant offline reading
+  if (typeof caches !== 'undefined') {
+    try {
+      const cache = await caches.open(BIBLE_CACHE_NAME);
+      for (const u of urls) {
+        const cached = await cache.match(u);
+        if (cached) {
+          const data = await cached.json();
+          bookMemCache[bookId] = data;
+          return data;
+        }
+      }
+    } catch (e) {}
+  }
+
+  let lastErr = null;
+  for (const u of urls) {
+    try {
+      const res = await fetch(u);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const clone = res.clone();
+      const data = await res.json();
+      bookMemCache[bookId] = data;
+      if (typeof caches !== 'undefined') {
+        try {
+          const cache = await caches.open(BIBLE_CACHE_NAME);
+          await cache.put(u, clone);
+        } catch (e) {}
+      }
+      return data;
+    } catch (err) {
+      lastErr = err;
+    }
+  }
+  throw lastErr || new Error('Network error');
+}
+
+function getChapterVerses(bookData, chapterNum) {
+  if (!bookData || !Array.isArray(bookData.chapters)) return [];
+  const chObj = bookData.chapters.find(c => Number(c.chapter) === Number(chapterNum));
+  return chObj && Array.isArray(chObj.verses) ? chObj.verses : [];
+}
+
+function getTodayOrNextDay() {
   const todayIso = new Date().toISOString().slice(0, 10);
   const exact = ALL_DAYS.find(d => d.iso === todayIso);
-  if (exact) return { day: exact, isToday: true };
-  const nextPending = ALL_DAYS.find(d => !state.completed[d.id]);
-  if (nextPending) return { day: nextPending, isToday: false };
-  return { day: ALL_DAYS[ALL_DAYS.length - 1], isToday: false };
+  if (exact) return exact;
+  return ALL_DAYS.find(d => !state.completed[d.id]) || ALL_DAYS[0];
 }
 
 function computeStreak() {
-  let maxStreak = 0;
-  let cur = 0;
+  let maxS = 0, cur = 0;
   for (const d of ALL_DAYS) {
-    if (state.completed[d.id]) {
-      cur++;
-      if (cur > maxStreak) maxStreak = cur;
-    } else {
-      cur = 0;
-    }
+    if (state.completed[d.id]) { cur++; if (cur > maxS) maxS = cur; }
+    else cur = 0;
   }
-  return maxStreak;
+  return maxS;
 }
 
 function renderHeaderStats() {
@@ -910,91 +992,172 @@ function renderHeaderStats() {
   const doneCount = doneDays.length;
   const doneChapters = doneDays.reduce((s, d) => s + d.ch, 0);
   const pct = Math.round((doneCount / ALL_DAYS.length) * 100);
-  const noteCount = Object.values(state.notes).filter(v => v && v.trim().length > 0).length;
+  const noteCount = Object.values(state.notes).filter(v => v && v.trim()).length;
 
   document.getElementById('pctText').textContent = pct + '%';
-  document.getElementById('daysCountText').textContent = doneCount + ' / ' + ALL_DAYS.length + ' நாட்கள் நிறைவு';
+  document.getElementById('daysCountText').textContent = doneCount + ' / 304 நாட்கள் நிறைவு';
   document.getElementById('progressBar').style.width = pct + '%';
   document.getElementById('chStat').textContent = doneChapters.toLocaleString('en-IN') + ' / 1,189';
   document.getElementById('streakStat').textContent = computeStreak() + ' நாள்';
   document.getElementById('notesStat').textContent = String(noteCount);
-
-  const focus = getFocusDay();
-  const d = focus.day;
-  const isDone = !!state.completed[d.id];
-  document.getElementById('todayLabel').textContent = focus.isToday
-    ? 'இன்றைய வாசிப்பு · நாள் ' + d.id
-    : (doneCount === ALL_DAYS.length ? 'முழு வேதாகமமும் நிறைவடைந்தது!' : 'அடுத்த வாசிப்பு · நாள் ' + d.id);
-  document.getElementById('todayDateText').textContent = d.date_ta + ' (' + d.wk_ta + '), 2027 · மாதம் ' + d.monthNum;
-  document.getElementById('todayReadingText').textContent = d.reading;
-
-  const chkBtn = document.getElementById('todayCheckBtn');
-  chkBtn.textContent = isDone ? '✓ நிறைவடைந்தது (மாற்று)' : '✓ வாசித்து முடித்தேன்';
-  chkBtn.className = isDone ? 'btn-primary btn-done' : 'btn-primary';
-  chkBtn.dataset.dayId = String(d.id);
-  document.getElementById('jumpTodayBtn').dataset.monthNum = String(d.monthNum);
 }
 
-function renderMonthStrip() {
+// TAB 1: DAILY READING READER
+let dailyRenderToken = 0;
+async function renderDailyTab() {
+  const day = ALL_DAYS.find(d => d.id === state.currentDayId) || ALL_DAYS[0];
+  const isDone = !!state.completed[day.id];
+
+  document.getElementById('dailyDayTitle').textContent = 'நாள் ' + day.id + ' · மாதம் ' + day.monthNum;
+  document.getElementById('dailyDayDate').textContent = day.date_ta + ' (' + day.wk_ta + '), 2027';
+  document.getElementById('dailyEraPill').textContent = day.era_ta;
+  document.getElementById('dailyRefHeadline').textContent = day.reading;
+  document.getElementById('prevDayBtn').disabled = day.id <= 1;
+  document.getElementById('nextDayBtn').disabled = day.id >= ALL_DAYS.length;
+
+  const topBtn = document.getElementById('dailyCheckTopBtn');
+  topBtn.textContent = isDone ? '✓ நிறைவடைந்தது (மாற்று)' : '✓ இன்றைய வாசிப்பு முடிந்தது';
+  topBtn.className = isDone ? 'btn-primary btn-done' : 'btn-primary';
+
+  const botBtn = document.getElementById('dailyCheckBottomBtn');
+  botBtn.textContent = isDone ? '✓ முடிந்தது · அடுத்த நாள் ▶' : '✓ முடித்து அடுத்த நாளுக்குச் செல்';
+  botBtn.className = isDone ? 'btn-primary btn-done' : 'btn-primary';
+
+  document.getElementById('dailyNoteInput').value = state.notes[day.id] || '';
+
+  const box = document.getElementById('dailyScriptureBox');
+  box.innerHTML = '<div class="reader-status">தமிழ் வேதாகம அதிகாரங்கள் ஏற்றப்படுகின்றன...</div>';
+  const myToken = ++dailyRenderToken;
+
+  try {
+    const uniqueBooks = [...new Set(day.r.map(seg => seg[0]))];
+    const loaded = {};
+    await Promise.all(uniqueBooks.map(async bId => {
+      loaded[bId] = await fetchBookData(bId);
+    }));
+    if (myToken !== dailyRenderToken) return;
+
+    let html = '';
+    for (const [bId, startCh, endCh] of day.r) {
+      const bMeta = BOOK_MAP[bId];
+      for (let c = startCh; c <= endCh; c++) {
+        const verses = getChapterVerses(loaded[bId], c);
+        const title = bMeta.ch === 1 ? bMeta.ta : (bMeta.ta + ' ' + c);
+        html += `<article class="chapter-block"><h3 class="chapter-heading">${escapeHtml(title)}</h3>`;
+        html += verses.map(v => `<p class="verse-line"><span class="verse-num">${escapeHtml(v.verse)}</span>${escapeHtml(v.text)}</p>`).join('');
+        html += '</article>';
+      }
+    }
+    box.innerHTML = html || '<div class="reader-status">வசனங்கள் கிடைக்கவில்லை.</div>';
+  } catch (err) {
+    if (myToken !== dailyRenderToken) return;
+    box.innerHTML = `<div class="reader-status">வேதாகமத்தை ஏற்ற இணைய இணைப்பு தேவை (ஒருமுறை ஏற்றினால் ஆஃப்லைனில் சேமிக்கப்படும்).<br><br><button type="button" class="btn-primary" id="retryDailyBtn">மீண்டும் முயற்சி</button></div>`;
+    const rb = document.getElementById('retryDailyBtn');
+    if (rb) rb.addEventListener('click', () => renderDailyTab());
+  }
+}
+
+// TAB 2: FULL BIBLE READER
+function renderBibleBookSelect() {
+  const sel = document.getElementById('bookSelect');
+  const filtered = state.bibleTestament === 'ALL' ? BOOKS : BOOKS.filter(b => b.t === state.bibleTestament);
+  if (!filtered.some(b => b.id === state.bibleBookId)) {
+    state.bibleBookId = filtered[0].id;
+    state.bibleChapter = 1;
+  }
+  sel.innerHTML = filtered.map(b => `<option value="${b.id}"${b.id === state.bibleBookId ? ' selected' : ''}>${escapeHtml(b.ta)} (${escapeHtml(b.en)})</option>`).join('');
+
+  const curBook = BOOK_MAP[state.bibleBookId];
+  document.getElementById('toggleChaptersBtn').textContent = 'அதிகாரம் ' + state.bibleChapter + '/' + curBook.ch + (state.chaptersOpen ? ' ▴' : ' ▾');
+  const grid = document.getElementById('chapterGrid');
+  if (!state.chaptersOpen) {
+    grid.style.display = 'none';
+  } else {
+    grid.style.display = 'grid';
+    let pills = '';
+    for (let i = 1; i <= curBook.ch; i++) {
+      pills += `<button type="button" class="ch-pill${i === state.bibleChapter ? ' active' : ''}" data-ch="${i}">${i}</button>`;
+    }
+    grid.innerHTML = pills;
+  }
+}
+
+let bibleRenderToken = 0;
+async function renderBibleReader() {
+  renderBibleBookSelect();
+  const book = BOOK_MAP[state.bibleBookId];
+  const box = document.getElementById('bibleScriptureBox');
+  box.innerHTML = '<div class="reader-status">' + escapeHtml(book.ta) + ' ஏற்றப்படுகிறது...</div>';
+  const myToken = ++bibleRenderToken;
+
+  try {
+    const data = await fetchBookData(book.id);
+    if (myToken !== bibleRenderToken) return;
+    const q = state.bibleSearch.trim().toLowerCase();
+    if (q) {
+      let matches = [];
+      for (const chObj of data.chapters) {
+        for (const v of chObj.verses) {
+          if (String(v.text).toLowerCase().includes(q)) {
+            matches.push({ ch: chObj.chapter, verse: v.verse, text: v.text });
+          }
+        }
+      }
+      if (matches.length === 0) {
+        box.innerHTML = '<div class="reader-status">“' + escapeHtml(state.bibleSearch.trim()) + '” என்ற சொல் ' + escapeHtml(book.ta) + ' புத்தகத்தில் இல்லை.</div>';
+      } else {
+        box.innerHTML = `<h3 class="chapter-heading">${escapeHtml(book.ta)} தேடல் முடிவுகள் (${matches.length})</h3>` +
+          matches.slice(0, 100).map(m => `<p class="verse-line"><span class="verse-num">${m.ch}:${m.verse}</span>${escapeHtml(m.text)}</p>`).join('');
+      }
+      return;
+    }
+    const verses = getChapterVerses(data, state.bibleChapter);
+    const heading = book.ch === 1 ? book.ta : (book.ta + ' ' + state.bibleChapter);
+    box.innerHTML = `<article class="chapter-block"><h3 class="chapter-heading">${escapeHtml(heading)}</h3>` +
+      verses.map(v => `<p class="verse-line"><span class="verse-num">${escapeHtml(v.verse)}</span>${escapeHtml(v.text)}</p>`).join('') +
+      '</article>';
+  } catch (err) {
+    if (myToken !== bibleRenderToken) return;
+    box.innerHTML = `<div class="reader-status">இப்புத்தகத்தை ஏற்ற இணைய இணைப்பு தேவை.<br><br><button type="button" class="btn-primary" id="retryBibleBtn">மீண்டும் முயற்சி</button></div>`;
+    const rb = document.getElementById('retryBibleBtn');
+    if (rb) rb.addEventListener('click', () => renderBibleReader());
+  }
+}
+
+// TAB 3: 10-MONTH PLAN CHECKLIST
+function renderPlanTab() {
   const strip = document.getElementById('monthStrip');
   strip.innerHTML = MONTHS.map(m => {
     const doneInM = m.days.filter(d => state.completed[d.id]).length;
     const isActive = m.num === state.selectedMonth && !state.search.trim();
     const ntCls = m.testament === 'NT' ? ' nt-chip' : '';
-    return `<button type="button" class="month-chip${ntCls}${isActive ? ' active' : ''}" data-month="${m.num}">மாதம் ${m.num} <span class="chip-badge">(${doneInM}/${m.days.length})</span></button>`;
+    return `<button type="button" class="month-chip${ntCls}${isActive ? ' active' : ''}" data-month="${m.num}">மாதம் ${m.num} (${doneInM}/${m.days.length})</button>`;
   }).join('');
-}
 
-function escapeHtml(str) {
-  return String(str)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
-}
-
-function renderPlanView() {
-  renderMonthStrip();
   const q = state.search.trim().toLowerCase();
   const bannerEl = document.getElementById('monthBanner');
   const listEl = document.getElementById('dayList');
-
   let daysToShow = [];
+
   if (q) {
-    bannerEl.innerHTML = `<div class="month-banner"><div class="month-sub">தேடல் முடிவுகள்: “${escapeHtml(state.search.trim())}”</div><p>அனைத்து 10 மாதங்களிலிருந்தும் பொருந்தும் நாட்கள் கீழே காட்டப்படுகின்றன.</p></div>`;
+    bannerEl.innerHTML = `<div class="month-banner"><div class="month-sub">தேடல் முடிவுகள்: “${escapeHtml(state.search.trim())}”</div></div>`;
     daysToShow = ALL_DAYS.filter(d =>
-      d.reading.toLowerCase().includes(q) ||
-      d.date_ta.toLowerCase().includes(q) ||
-      ('நாள் ' + d.id).includes(q) ||
-      (state.notes[d.id] || '').toLowerCase().includes(q)
+      d.reading.toLowerCase().includes(q) || d.date_ta.toLowerCase().includes(q) || ('நாள் ' + d.id).includes(q)
     );
   } else {
     const m = MONTHS.find(x => x.num === state.selectedMonth) || MONTHS[0];
     const doneInM = m.days.filter(d => state.completed[d.id]).length;
     const ntCls = m.testament === 'NT' ? ' nt' : '';
-    const focusHtml = state.showFocus
-      ? `<div class="focus-box"><ul>${m.pastoral_focus.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul></div>`
-      : '';
-    bannerEl.innerHTML = `
-      <div class="month-banner${ntCls}">
-        <h2>மாதம் ${m.num}: ${escapeHtml(m.era_ta)}</h2>
-        <div class="month-sub">${escapeHtml(m.date_range_ta)} · ${doneInM}/${m.days.length} நாட்கள் முடிந்தது · ${m.total_chapters} அதிகாரங்கள்</div>
-        <p>${escapeHtml(m.narrative)}</p>
-        <button type="button" class="focus-toggle" id="toggleFocusBtn">${state.showFocus ? '▲ போதக ஆய்வுக் குறிப்புகளை மறை' : '▼ போதக ஆய்வுக் குறிப்புகளைப் பார் (' + m.pastoral_focus.length + ')'}</button>
-        ${focusHtml}
-      </div>
-    `;
+    const focusHtml = state.showFocus ? `<div class="focus-box"><ul>${m.pastoral_focus.map(f => `<li>${escapeHtml(f)}</li>`).join('')}</ul></div>` : '';
+    bannerEl.innerHTML = `<div class="month-banner${ntCls}"><h2>மாதம் ${m.num}: ${escapeHtml(m.era_ta)}</h2><div class="month-sub">${escapeHtml(m.date_range_ta)} · ${doneInM}/${m.days.length} நாட்கள் · ${m.total_chapters} அதி.</div><p>${escapeHtml(m.narrative)}</p><button type="button" class="focus-toggle" id="toggleFocusBtn">${state.showFocus ? '▲ போதக குறிப்புகளை மறை' : '▼ போதக ஆய்வுக் குறிப்புகள் (' + m.pastoral_focus.length + ')'}</button>${focusHtml}</div>`;
     daysToShow = m.days.map(d => ({ ...d, monthNum: m.num }));
   }
 
-  if (state.filter === 'pending') {
-    daysToShow = daysToShow.filter(d => !state.completed[d.id]);
-  } else if (state.filter === 'done') {
-    daysToShow = daysToShow.filter(d => !!state.completed[d.id]);
-  }
+  if (state.filter === 'pending') daysToShow = daysToShow.filter(d => !state.completed[d.id]);
+  else if (state.filter === 'done') daysToShow = daysToShow.filter(d => !!state.completed[d.id]);
 
-  if (daysToShow.length === 0) {
-    listEl.innerHTML = '<div class="empty-state">இந்த வடிகட்டியில் நாட்கள் எதுவும் இல்லை.</div>';
+  if (!daysToShow.length) {
+    listEl.innerHTML = '<div class="reader-status">இந்த வடிகட்டியில் நாட்கள் இல்லை.</div>';
     return;
   }
 
@@ -1003,61 +1166,35 @@ function renderPlanView() {
     const noteText = state.notes[d.id] || '';
     const hasNote = noteText.trim().length > 0;
     const isNoteOpen = state.openNoteId === d.id;
-    const checkSvg = isDone
-      ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>'
-      : '';
-    return `
-      <article class="day-card${isDone ? ' done' : ''}" data-day="${d.id}">
-        <div class="day-main">
-          <button type="button" class="chk-btn" data-action="toggle" data-id="${d.id}" aria-label="நாள் ${d.id} முடித்ததாகக் குறி" aria-pressed="${isDone}">${checkSvg}</button>
-          <div class="day-info">
-            <div class="day-meta-line">
-              <span class="day-badge">நாள் ${d.id}</span>
-              <span>· ${escapeHtml(d.date_ta)} (${escapeHtml(d.wk_ta)})</span>
-              <span>· ${d.ch} அதி.</span>
-            </div>
-            <div class="day-reading">${escapeHtml(d.reading)}</div>
-          </div>
-          <button type="button" class="note-btn${hasNote ? ' has-note' : ''}" data-action="note" data-id="${d.id}">${hasNote ? '✎ குறிப்பு' : '+ குறிப்பு'}</button>
+    const chkSvg = isDone ? '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>' : '';
+    return `<article class="day-card${isDone ? ' done' : ''}">
+      <div class="day-main">
+        <button type="button" class="chk-btn" data-action="toggle" data-id="${d.id}" aria-label="நாள் ${d.id} முடித்ததாகக் குறி">${chkSvg}</button>
+        <div class="day-info">
+          <div class="day-meta-line"><span class="day-badge">நாள் ${d.id}</span><span>· ${escapeHtml(d.date_ta)} (${escapeHtml(d.wk_ta)})</span><span>· ${d.ch} அதி.</span></div>
+          <div class="day-reading">${escapeHtml(d.reading)}</div>
         </div>
-        ${isNoteOpen ? `
-          <div class="note-area">
-            <textarea id="noteInput-${d.id}" placeholder="இன்றைய வரலாற்றுப் பின்னணி, கிறிஸ்து இணைப்பு அல்லது பிரசங்கக் குறிப்பை எழுதுங்கள்...">${escapeHtml(noteText)}</textarea>
-            <div class="note-actions">
-              <button type="button" class="btn-ghost" data-action="close-note" data-id="${d.id}">மூடு</button>
-              <button type="button" class="btn-primary" style="min-height:36px;padding:6px 14px;" data-action="save-note" data-id="${d.id}">சேமி</button>
-            </div>
-          </div>
-        ` : ''}
-      </article>
-    `;
+        <div class="day-btns">
+          <button type="button" class="mini-btn read-btn" data-action="read" data-id="${d.id}">📖 வாசி</button>
+          <button type="button" class="mini-btn${hasNote ? ' has-note' : ''}" data-action="note" data-id="${d.id}">✎</button>
+        </div>
+      </div>
+      ${isNoteOpen ? `<div class="note-area"><textarea id="noteInput-${d.id}" placeholder="ஆய்வுக் குறிப்பு...">${escapeHtml(noteText)}</textarea><div class="note-actions"><button type="button" class="btn-ghost" data-action="close-note" data-id="${d.id}">மூடு</button><button type="button" class="btn-primary" style="min-height:34px;padding:4px 12px;" data-action="save-note" data-id="${d.id}">சேமி</button></div></div>` : ''}
+    </article>`;
   }).join('');
 }
 
-function renderLineageView() {
-  const el = document.getElementById('lineageList');
-  el.innerHTML = MONTHS.map(m => {
+// TAB 4: LINEAGE PROGRESS
+function renderLineageList() {
+  document.getElementById('lineageList').innerHTML = MONTHS.map(m => {
     const done = m.days.filter(d => state.completed[d.id]).length;
     const pct = Math.round((done / m.days.length) * 100);
-    const ntCls = m.testament === 'NT' ? ' nt' : '';
-    return `
-      <div class="lineage-item${ntCls}" data-jump-month="${m.num}">
-        <div class="lineage-top">
-          <span class="lineage-title">மாதம் ${m.num}: ${escapeHtml(m.era_ta)}</span>
-          <span class="lineage-pct">${done}/${m.days.length} (${pct}%)</span>
-        </div>
-        <div class="lineage-sub">${escapeHtml(m.date_range_short)} · ${escapeHtml(m.covenant)}</div>
-        <div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div>
-      </div>
-    `;
+    return `<div class="lineage-item${m.testament === 'NT' ? ' nt' : ''}" data-jump-month="${m.num}">
+      <div class="lineage-top"><span>மாதம் ${m.num}: ${escapeHtml(m.era_ta)}</span><span class="lineage-pct">${done}/${m.days.length} (${pct}%)</span></div>
+      <div class="lineage-sub">${escapeHtml(m.date_range_short)} · ${escapeHtml(m.covenant)}</div>
+      <div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div>
+    </div>`;
   }).join('');
-}
-
-function renderAll() {
-  applyTheme();
-  renderHeaderStats();
-  renderPlanView();
-  renderLineageView();
 }
 
 function toggleDay(dayId) {
@@ -1069,40 +1206,123 @@ function toggleDay(dayId) {
     showToast('நன்று! நாள் ' + dayId + ' நிறைவடைந்தது ✓');
   }
   saveState();
-  renderAll();
+  renderHeaderStats();
+  renderPlanTab();
+  renderLineageList();
+  if (state.activeTab === 'daily') renderDailyTab();
 }
 
-function switchTab(tabName) {
-  state.activeTab = tabName;
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabName));
-  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tabName));
+function switchTab(tab) {
+  state.activeTab = tab;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
+  if (tab === 'daily') renderDailyTab();
+  else if (tab === 'bible') renderBibleReader();
+  else if (tab === 'plan') renderPlanTab();
+  else if (tab === 'guide') renderLineageList();
 }
 
-// Event Listeners
+// Listeners
 document.getElementById('themeBtn').addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
   saveState();
-  applyTheme();
+  applyThemeAndFont();
+});
+document.getElementById('fontUpBtn').addEventListener('click', () => {
+  state.fontSize = Math.min(24, state.fontSize + 1);
+  saveState();
+  applyThemeAndFont();
+});
+document.getElementById('fontDownBtn').addEventListener('click', () => {
+  state.fontSize = Math.max(14, state.fontSize - 1);
+  saveState();
+  applyThemeAndFont();
+});
+document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+// Daily tab listeners
+document.getElementById('prevDayBtn').addEventListener('click', () => {
+  if (state.currentDayId > 1) { state.currentDayId--; renderDailyTab(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+});
+document.getElementById('nextDayBtn').addEventListener('click', () => {
+  if (state.currentDayId < ALL_DAYS.length) { state.currentDayId++; renderDailyTab(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+});
+document.getElementById('dailyTodayJumpBtn').addEventListener('click', () => {
+  state.currentDayId = getTodayOrNextDay().id;
+  renderDailyTab();
+});
+document.getElementById('dailyCheckTopBtn').addEventListener('click', () => toggleDay(state.currentDayId));
+document.getElementById('dailyCheckBottomBtn').addEventListener('click', () => {
+  if (!state.completed[state.currentDayId]) {
+    state.completed[state.currentDayId] = new Date().toISOString();
+    saveState();
+    renderHeaderStats();
+    renderPlanTab();
+    renderLineageList();
+  }
+  if (state.currentDayId < ALL_DAYS.length) state.currentDayId++;
+  renderDailyTab();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  showToast('வாசிப்பு பதிவு செய்யப்பட்டது ✓');
+});
+document.getElementById('saveDailyNoteBtn').addEventListener('click', () => {
+  const val = document.getElementById('dailyNoteInput').value.trim();
+  if (val) state.notes[state.currentDayId] = val;
+  else delete state.notes[state.currentDayId];
+  saveState();
+  renderHeaderStats();
+  showToast('நாள் ' + state.currentDayId + ' குறிப்பு சேமிக்கப்பட்டது');
 });
 
-document.getElementById('todayCheckBtn').addEventListener('click', e => {
-  const id = Number(e.currentTarget.dataset.dayId);
-  if (id) toggleDay(id);
+// Full Bible listeners
+document.querySelectorAll('[data-testament]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    state.bibleTestament = btn.dataset.testament;
+    document.querySelectorAll('[data-testament]').forEach(b => b.classList.toggle('active', b === btn));
+    renderBibleReader();
+  });
+});
+document.getElementById('bookSelect').addEventListener('change', e => {
+  state.bibleBookId = e.target.value;
+  state.bibleChapter = 1;
+  state.bibleSearch = '';
+  document.getElementById('bibleSearchInput').value = '';
+  renderBibleReader();
+});
+document.getElementById('toggleChaptersBtn').addEventListener('click', () => {
+  state.chaptersOpen = !state.chaptersOpen;
+  renderBibleBookSelect();
+});
+document.getElementById('chapterGrid').addEventListener('click', e => {
+  const p = e.target.closest('.ch-pill');
+  if (!p) return;
+  state.bibleChapter = Number(p.dataset.ch);
+  state.chaptersOpen = false;
+  state.bibleSearch = '';
+  document.getElementById('bibleSearchInput').value = '';
+  renderBibleReader();
+});
+document.getElementById('bibleSearchInput').addEventListener('input', e => {
+  state.bibleSearch = e.target.value;
+  renderBibleReader();
+});
+document.getElementById('prevChapterBtn').addEventListener('click', () => {
+  const idx = BOOKS.findIndex(b => b.id === state.bibleBookId);
+  if (state.bibleChapter > 1) state.bibleChapter--;
+  else if (idx > 0) { state.bibleBookId = BOOKS[idx - 1].id; state.bibleChapter = BOOKS[idx - 1].ch; }
+  renderBibleReader();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+document.getElementById('nextChapterBtn').addEventListener('click', () => {
+  const idx = BOOKS.findIndex(b => b.id === state.bibleBookId);
+  const cur = BOOKS[idx];
+  if (state.bibleChapter < cur.ch) state.bibleChapter++;
+  else if (idx < BOOKS.length - 1) { state.bibleBookId = BOOKS[idx + 1].id; state.bibleChapter = 1; }
+  renderBibleReader();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
-document.getElementById('jumpTodayBtn').addEventListener('click', e => {
-  const mNum = Number(e.currentTarget.dataset.monthNum) || 1;
-  state.selectedMonth = mNum;
-  state.search = '';
-  document.getElementById('searchInput').value = '';
-  switchTab('plan');
-  renderPlanView();
-});
-
-document.querySelectorAll('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => switchTab(btn.dataset.tab));
-});
-
+// Plan tab listeners
 document.getElementById('monthStrip').addEventListener('click', e => {
   const chip = e.target.closest('.month-chip');
   if (!chip) return;
@@ -1110,130 +1330,124 @@ document.getElementById('monthStrip').addEventListener('click', e => {
   state.search = '';
   state.showFocus = false;
   document.getElementById('searchInput').value = '';
-  renderPlanView();
+  renderPlanTab();
 });
-
 document.getElementById('monthBanner').addEventListener('click', e => {
-  if (e.target.id === 'toggleFocusBtn') {
-    state.showFocus = !state.showFocus;
-    renderPlanView();
-  }
+  if (e.target.id === 'toggleFocusBtn') { state.showFocus = !state.showFocus; renderPlanTab(); }
 });
-
-document.getElementById('searchInput').addEventListener('input', e => {
-  state.search = e.target.value;
-  renderPlanView();
-});
-
-document.querySelectorAll('.filter-btn').forEach(btn => {
+document.getElementById('searchInput').addEventListener('input', e => { state.search = e.target.value; renderPlanTab(); });
+document.querySelectorAll('.filter-btn[data-filter]').forEach(btn => {
   btn.addEventListener('click', () => {
     state.filter = btn.dataset.filter;
-    document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
-    renderPlanView();
+    document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
+    renderPlanTab();
   });
 });
-
 document.getElementById('dayList').addEventListener('click', e => {
   const btn = e.target.closest('button[data-action]');
   if (!btn) return;
-  const action = btn.dataset.action;
-  const id = Number(btn.dataset.id);
-  if (action === 'toggle') {
-    toggleDay(id);
+  const action = btn.dataset.action, id = Number(btn.dataset.id);
+  if (action === 'toggle') toggleDay(id);
+  else if (action === 'read') {
+    state.currentDayId = id;
+    switchTab('daily');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   } else if (action === 'note') {
     state.openNoteId = state.openNoteId === id ? null : id;
-    renderPlanView();
+    renderPlanTab();
   } else if (action === 'close-note') {
     state.openNoteId = null;
-    renderPlanView();
+    renderPlanTab();
   } else if (action === 'save-note') {
     const ta = document.getElementById('noteInput-' + id);
     if (ta) {
-      const val = ta.value.trim();
-      if (val) state.notes[id] = val;
-      else delete state.notes[id];
+      const v = ta.value.trim();
+      if (v) state.notes[id] = v; else delete state.notes[id];
       saveState();
       state.openNoteId = null;
-      renderAll();
-      showToast('நாள் ' + id + ' குறிப்பு சேமிக்கப்பட்டது');
+      renderHeaderStats();
+      renderPlanTab();
+      showToast('குறிப்பு சேமிக்கப்பட்டது');
     }
   }
 });
 
+// Lineage & Offline Download & Backup
 document.getElementById('lineageList').addEventListener('click', e => {
   const item = e.target.closest('.lineage-item');
   if (!item) return;
   state.selectedMonth = Number(item.dataset.jumpMonth);
-  state.search = '';
-  document.getElementById('searchInput').value = '';
   switchTab('plan');
-  renderPlanView();
+});
+
+document.getElementById('downloadBibleBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('downloadBibleBtn');
+  const status = document.getElementById('offlineStatusText');
+  btn.disabled = true;
+  let ok = 0;
+  for (let i = 0; i < BOOKS.length; i++) {
+    status.textContent = `சேமிக்கப்படுகிறது: ${i + 1} / 66 (${BOOKS[i].ta})...`;
+    try { await fetchBookData(BOOKS[i].id); ok++; } catch (e) {}
+  }
+  btn.disabled = false;
+  status.textContent = ok === 66
+    ? '✓ முழு 66 புத்தகங்களும் ஆஃப்லைன் வாசிப்பிற்குத் தயாராக உள்ளன!'
+    : `${ok} / 66 புத்தகங்கள் சேமிக்கப்பட்டன. இணையம் இருக்கும்போது மீண்டும் முயற்சிக்கவும்.`;
+  showToast(ok + '/66 புத்தகங்கள் சேமிக்கப்பட்டன');
 });
 
 document.getElementById('exportBtn').addEventListener('click', () => {
-  const payload = JSON.stringify({
-    exportedAt: new Date().toISOString(),
-    completed: state.completed,
-    notes: state.notes
-  }, null, 2);
-  const blob = new Blob([payload], { type: 'application/json' });
+  const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), completed: state.completed, notes: state.notes }, null, 2)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = 'tamil-bible-progress-2027.json';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+  a.href = url; a.download = 'tamil-bible-progress-2027.json';
+  document.body.appendChild(a); a.click(); a.remove();
   URL.revokeObjectURL(url);
   showToast('காப்புப்பிரதி பதிவிறக்கப்பட்டது');
 });
-
-document.getElementById('importBtn').addEventListener('click', () => {
-  document.getElementById('importFile').click();
-});
-
+document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
 document.getElementById('importFile').addEventListener('change', e => {
   const file = e.target.files && e.target.files[0];
   if (!file) return;
-  const reader = new FileReader();
-  reader.onload = () => {
+  const r = new FileReader();
+  r.onload = () => {
     try {
-      const data = JSON.parse(String(reader.result));
-      if (data && typeof data === 'object') {
-        state.completed = data.completed || {};
-        state.notes = data.notes || {};
+      const d = JSON.parse(String(r.result));
+      if (d && typeof d === 'object') {
+        state.completed = d.completed || {};
+        state.notes = d.notes || {};
         saveState();
-        renderAll();
-        showToast('காப்புப்பிரதி வெற்றிகரமாக ஏற்றப்பட்டது');
+        renderHeaderStats();
+        switchTab(state.activeTab);
+        showToast('காப்புப்பிரதி ஏற்றப்பட்டது');
       }
-    } catch (err) {
-      showToast('தவறான காப்புப்பிரதி கோப்பு');
-    }
+    } catch (err) { showToast('தவறான கோப்பு'); }
   };
-  reader.readAsText(file);
+  r.readAsText(file);
   e.target.value = '';
 });
 
 const resetModal = document.getElementById('resetModal');
 document.getElementById('resetBtn').addEventListener('click', () => resetModal.classList.add('open'));
 document.getElementById('cancelResetBtn').addEventListener('click', () => resetModal.classList.remove('open'));
-resetModal.addEventListener('click', e => {
-  if (e.target === resetModal) resetModal.classList.remove('open');
-});
+resetModal.addEventListener('click', e => { if (e.target === resetModal) resetModal.classList.remove('open'); });
 document.getElementById('confirmResetBtn').addEventListener('click', () => {
-  state.completed = {};
-  state.notes = {};
+  state.completed = {}; state.notes = {};
   saveState();
   resetModal.classList.remove('open');
-  renderAll();
+  renderHeaderStats();
+  switchTab(state.activeTab);
   showToast('அனைத்து பதிவுகளும் அழிக்கப்பட்டன');
 });
 
 // Init
 loadState();
-const initialFocus = getFocusDay();
-state.selectedMonth = initialFocus.day.monthNum;
-renderAll();
+applyThemeAndFont();
+const startDay = getTodayOrNextDay();
+state.currentDayId = startDay.id;
+state.selectedMonth = startDay.monthNum;
+renderHeaderStats();
+renderDailyTab();
 
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => {
